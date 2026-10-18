@@ -49,6 +49,7 @@
 </head>
 
 <body class="js-stop-transition" data-page="projects">
+  <canvas id="ascii-bg" aria-hidden="true"></canvas>
   <header class="header">
     <nav class="nav">
       <div class="logo">
@@ -109,7 +110,6 @@
 
   <main class="projects-page page-shell">
     <section class="projects-hero">
-      <p class="cmd">ls ~/projects --all</p>
       <h1>Braeden Sowinski projects, milestones, and technical writeups.</h1>
       <p class="projects-intro">
         A collection of backend, infrastructure, data-driven, and full-stack projects,
@@ -119,10 +119,10 @@
 
     <section class="content-section">
       <div class="section-heading">
-        <h2>selected_projects</h2>
+        <h2>Selected Projects</h2>
         <div class="section-heading__right">
           <span id="projects-count" class="section-count"></span>
-          <a class="section-link" href="https://git.sowinski.dev/SowinskiBraeden" target="_blank" rel="noopener noreferrer">gitea</a>
+          <a class="section-link" href="https://git.sowinski.dev/SowinskiBraeden" target="_blank" rel="noopener noreferrer">Gitea</a>
         </div>
       </div>
       <div id="projects-grid" class="content-grid">
@@ -130,14 +130,14 @@
       </div>
       <div id="projects-toggle-shell" class="projects-toggle-shell" hidden>
         <button id="projects-toggle" class="projects-toggle" type="button" aria-expanded="false">
-          show more projects
+          Show more projects
         </button>
       </div>
     </section>
 
     <section class="content-section updates-section">
       <div class="section-heading">
-        <h2>updates_and_achievements</h2>
+        <h2>Updates &amp; Achievements</h2>
         <div class="section-heading__right">
           <span id="updates-count" class="section-count"></span>
         </div>
@@ -177,6 +177,7 @@
 
   <script src="./public/scripts/mobile.js"></script>
   <script src="./public/scripts/theme.js"></script>
+  <script src="./public/scripts/ascii-bg.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="./public/scripts/content.js"></script>
   <script>
