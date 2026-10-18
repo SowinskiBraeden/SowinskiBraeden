@@ -1,6 +1,27 @@
 {
   "projects": [
     {
+      "title": "git-fleet",
+      "slug": "git-fleet",
+      "type": "projects",
+      "summary": "A Git extension written in OCaml for managing repositories across multiple Git hosts, keeping a single remote mirrored to several push destinations.",
+      "label": "Project",
+      "date": "2026-10-17",
+      "status": "Active",
+      "github": "https://git.sowinski.dev/SowinskiBraeden/git-fleet",
+      "demo": null,
+      "featured": true,
+      "order": 1,
+      "tags": [
+        "OCaml",
+        "CLI",
+        "Git",
+        "Dune",
+        "Developer Tools"
+      ],
+      "path": "./public/content/projects/git-fleet.md"
+    },
+    {
       "title": "Reforger Mods API",
       "slug": "reforger-mods-api",
       "type": "projects",
@@ -11,7 +32,7 @@
       "github": "https://github.com/SowinskiBraeden/ReforgerWorkshopAPI",
       "demo": "https://api.reforgermods.net",
       "featured": true,
-      "order": 1,
+      "order": 2,
       "tags": [
         "Go",
         "REST API",
@@ -33,7 +54,7 @@
       "github": "https://git.sowinski.dev/SowinskiBraeden/boker",
       "demo": "https://myboker.org",
       "featured": true,
-      "order": 2,
+      "order": 3,
       "tags": [
         "Python",
         "Flask",
@@ -55,7 +76,7 @@
       "github": "https://git.sowinski.dev/SowinskiBraeden/ScheduleGeneratorApp",
       "demo": null,
       "featured": true,
-      "order": 3,
+      "order": 4,
       "tags": ["Python", "Desktop App", "Scheduling", "Data Processing"],
       "path": "./public/content/projects/schedule-generator-app.md"
     },
@@ -70,7 +91,7 @@
       "github": "https://git.sowinski.dev/SowinskiBraeden/dayz-reforger",
       "demo": null,
       "featured": true,
-      "order": 4,
+      "order": 5,
       "tags": ["Node.js", "Discord.js", "MongoDB", "Analytics", "Nitrado"],
       "path": "./public/content/projects/dayz-reforger-bot.md"
     },
@@ -85,7 +106,7 @@
       "github": "https://github.com/LinesMerrill/police-cad",
       "demo": "https://www.linespolice-cad.com/",
       "featured": false,
-      "order": 5,
+      "order": 6,
       "tags": ["Node.js", "Express", "MongoDB", "Web App"],
       "path": "./public/content/projects/lines-police-cad.md"
     },
@@ -100,7 +121,7 @@
       "github": "https://git.sowinski.dev/SowinskiBraeden/SowinskiBraeden",
       "demo": null,
       "featured": false,
-      "order": 6,
+      "order": 7,
       "tags": ["HTML", "CSS", "JavaScript", "Portfolio"],
       "path": "./public/content/projects/portfolio.md"
     },
@@ -115,7 +136,7 @@
       "github": null,
       "demo": "https://vairo-performance.com",
       "featured": false,
-      "order": 7,
+      "order": 8,
       "tags": ["Freelance", "Web Design", "Domain Setup", "Client Work"],
       "path": "./public/content/projects/vairo-performance-website.md"
     },
@@ -130,7 +151,7 @@
       "github": "https://git.sowinski.dev/SowinskiBraeden/school-management-api",
       "demo": null,
       "featured": false,
-      "order": 8,
+      "order": 9,
       "tags": ["Go", "API", "Documentation", "Education Tech"],
       "path": "./public/content/projects/school-management-api.md"
     },
@@ -145,7 +166,7 @@
       "github": "https://git.sowinski.dev/SowinskiBraeden/XP-System",
       "demo": null,
       "featured": false,
-      "order": 9,
+      "order": 10,
       "tags": ["Web App", "Education Tech", "Gamification"],
       "path": "./public/content/projects/xp-system.md"
     }
