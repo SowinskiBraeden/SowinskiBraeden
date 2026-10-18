@@ -147,30 +147,15 @@
     return `<div class="${className.replace("card-link", "card-links")}">${links.join("")}</div>`;
   };
 
-  const statusState = (entry) => {
-    const status = String(entry.status || "").toLowerCase();
-
-    if (status.startsWith("active")) {
-      return "active";
-    }
-
-    if (entry.type === "updates") {
-      return "attention";
-    }
-
-    return "idle";
-  };
-
   const createCard = (entry) => {
     const featuredClass = entry.featured ? " featured" : "";
     const anchorId = entry.slug ? ` id="${escapeHtml(entry.slug)}"` : "";
 
     return `
-      <article class="content-card${featuredClass}"${anchorId}>
+      <article class="content-card surface${featuredClass}"${anchorId}>
         <div class="card-meta">
           <span class="card-kicker">${escapeHtml(entry.label || entry.type)}</span>
           ${entry.date ? `<span class="card-date">${escapeHtml(entry.date)}</span>` : ""}
-          ${entry.status ? `<span class="card-status" data-state="${statusState(entry)}">${escapeHtml(entry.status.toLowerCase())}</span>` : ""}
         </div>
         <h3>${escapeHtml(entry.title)}</h3>
         <p class="card-summary">${escapeHtml(entry.summary || "")}</p>
@@ -336,7 +321,6 @@
           <div class="entry-meta">
             <span class="entry-pill entry-pill-primary">${escapeHtml(entry.label || entry.type)}</span>
             ${entry.date ? `<span class="entry-pill entry-pill-secondary">${escapeHtml(formatDate(entry.date))}</span>` : ""}
-            ${entry.status ? `<span class="entry-pill entry-pill-secondary">${escapeHtml(entry.status)}</span>` : ""}
           </div>
           <h1 class="entry-title">${escapeHtml(entry.title)}</h1>
           <p class="entry-summary">${escapeHtml(entry.summary || "")}</p>
