@@ -17,11 +17,18 @@
 
   // Build the playback script before hiding anything, so a thrown error here
   // leaves the page in its fully rendered state.
-  const steps = Array.from(stream.children).map((element) => ({
-    element,
-    isCommand: element.classList.contains("cmd"),
-    text: element.textContent
-  }));
+  // Commands type into their own span so the blinking caret beside them
+  // survives the text rewrites.
+  const steps = Array.from(stream.children).map((element) => {
+    const target = element.querySelector(".cmd__text");
+
+    return {
+      element,
+      target: target || element,
+      isCommand: element.classList.contains("cmd"),
+      text: (target || element).textContent
+    };
+  });
 
   if (!steps.some((step) => step.isCommand)) {
     return;
@@ -29,7 +36,7 @@
 
   steps.forEach((step) => {
     if (step.isCommand) {
-      step.element.textContent = "";
+      step.target.textContent = "";
       return;
     }
 
@@ -48,7 +55,7 @@
   const play = async () => {
     for (const step of steps) {
       if (step.isCommand) {
-        await typeCommand(step.element, step.text);
+        await typeCommand(step.target, step.text);
         await wait(AFTER_COMMAND_DELAY);
         continue;
       }
