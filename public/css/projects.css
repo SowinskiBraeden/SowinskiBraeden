@@ -5,26 +5,8 @@
 
 /* The page header sits on the background; only cards get a surface. */
 .projects-hero {
-    position: relative;
-    isolation: isolate;
     margin-bottom: 40px;
     max-width: 760px;
-}
-
-/* Soft scrim so the heading stays readable over the ASCII field, without
-   putting the text in a box. */
-.projects-hero::before {
-    content: "";
-    position: absolute;
-    inset: -28px -10px -20px -10px;
-    z-index: -1;
-    pointer-events: none;
-    background: radial-gradient(
-        ellipse at 30% 50%,
-        rgba(11, 12, 15, 0.92),
-        rgba(11, 12, 15, 0.6) 45%,
-        transparent 75%
-    );
 }
 
 .projects-hero h1,
