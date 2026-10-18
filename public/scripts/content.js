@@ -134,12 +134,12 @@
 
   const renderLinks = (entry, className) => {
     const links = [];
-    const sourceLabel = entry.github && entry.github.includes("git.sowinski.dev") ? "Gitea" : "GitHub";
+    const sourceLabel = entry.github && entry.github.includes("git.sowinski.dev") ? "gitea" : "github";
 
-    links.push(`<a class="${className} ${className}-primary" href="./entry.html?type=${encodeURIComponent(entry.type)}&slug=${encodeURIComponent(entry.slug)}">Read More</a>`);
+    links.push(`<a class="${className} ${className}-primary" href="./entry.html?type=${encodeURIComponent(entry.type)}&slug=${encodeURIComponent(entry.slug)}">details</a>`);
 
     if (entry.demo) {
-      links.push(`<a class="${className}" href="${escapeHtml(entry.demo)}" target="_blank" rel="noopener noreferrer">Live</a>`);
+      links.push(`<a class="${className}" href="${escapeHtml(entry.demo)}" target="_blank" rel="noopener noreferrer">live</a>`);
     } else if (entry.github) {
       links.push(`<a class="${className}" href="${escapeHtml(entry.github)}" target="_blank" rel="noopener noreferrer">${sourceLabel}</a>`);
     }
@@ -147,8 +147,21 @@
     return `<div class="${className.replace("card-link", "card-links")}">${links.join("")}</div>`;
   };
 
+  const statusState = (entry) => {
+    const status = String(entry.status || "").toLowerCase();
+
+    if (status.startsWith("active")) {
+      return "active";
+    }
+
+    if (entry.type === "updates") {
+      return "attention";
+    }
+
+    return "idle";
+  };
+
   const createCard = (entry) => {
-    const formattedDate = formatDate(entry.date);
     const featuredClass = entry.featured ? " featured" : "";
     const anchorId = entry.slug ? ` id="${escapeHtml(entry.slug)}"` : "";
 
@@ -156,7 +169,8 @@
       <article class="content-card${featuredClass}"${anchorId}>
         <div class="card-meta">
           <span class="card-kicker">${escapeHtml(entry.label || entry.type)}</span>
-          ${formattedDate ? `<span class="card-date">${escapeHtml(formattedDate)}</span>` : ""}
+          ${entry.date ? `<span class="card-date">${escapeHtml(entry.date)}</span>` : ""}
+          ${entry.status ? `<span class="card-status" data-state="${statusState(entry)}">${escapeHtml(entry.status.toLowerCase())}</span>` : ""}
         </div>
         <h3>${escapeHtml(entry.title)}</h3>
         <p class="card-summary">${escapeHtml(entry.summary || "")}</p>
@@ -164,6 +178,15 @@
         ${renderLinks(entry, "card-link")}
       </article>
     `;
+  };
+
+  const setSectionCount = (countId, entries) => {
+    const element = document.getElementById(countId);
+    if (!element) {
+      return;
+    }
+
+    element.textContent = `${entries.length} ${entries.length === 1 ? "entry" : "entries"}`;
   };
 
   const renderSection = (containerId, entries, emptyMessage) => {
@@ -201,7 +224,7 @@
         card.classList.toggle("is-hidden", !expanded && index >= defaultVisibleCount);
       });
 
-      toggleButton.textContent = expanded ? "Show Fewer Projects" : "Show More Projects";
+      toggleButton.textContent = expanded ? "show fewer projects" : "show more projects";
       toggleButton.setAttribute("aria-expanded", String(expanded));
     };
 
@@ -255,8 +278,12 @@
       const index = await getIndex();
       const sortedProjects = [...(index.projects || [])].sort(compareByPriorityOrder);
       renderSection("projects-grid", sortedProjects, "No projects added yet.");
+      setSectionCount("projects-count", sortedProjects);
       initProjectsToggle(sortedProjects);
-      renderSection("updates-grid", [...(index.updates || [])].sort(compareByNewestDate), "No updates added yet.");
+
+      const sortedUpdates = [...(index.updates || [])].sort(compareByNewestDate);
+      renderSection("updates-grid", sortedUpdates, "No updates added yet.");
+      setSectionCount("updates-count", sortedUpdates);
     } catch (error) {
       renderSection("projects-grid", [], error.message);
       renderSection("updates-grid", [], error.message);
@@ -279,7 +306,7 @@
           <div class="entry-empty">
             <p class="eyebrow">Not found</p>
             <h1 class="entry-title">This entry could not be loaded.</h1>
-            <a class="entry-back" href="./projects.html">Back to projects</a>
+            <a class="entry-back" href="./projects.html">cd ../projects</a>
           </div>
         `;
         return;
@@ -305,7 +332,7 @@
 
       shell.innerHTML = `
         <div class="entry-header">
-          <a class="entry-back" href="./projects.html">Back to projects</a>
+          <a class="entry-back" href="./projects.html">cd ../projects</a>
           <div class="entry-meta">
             <span class="entry-pill entry-pill-primary">${escapeHtml(entry.label || entry.type)}</span>
             ${entry.date ? `<span class="entry-pill entry-pill-secondary">${escapeHtml(formatDate(entry.date))}</span>` : ""}
@@ -315,8 +342,8 @@
           <p class="entry-summary">${escapeHtml(entry.summary || "")}</p>
           ${renderTags(entry.tags || [], "entry-tag-list")}
           <div class="entry-links">
-            ${entry.demo ? `<a class="inline-button inline-button-primary" href="${escapeHtml(entry.demo)}" target="_blank" rel="noopener noreferrer">Live</a>` : ""}
-            ${entry.github ? `<a class="inline-button" href="${escapeHtml(entry.github)}" target="_blank" rel="noopener noreferrer">${entry.github.includes("git.sowinski.dev") ? "Gitea" : "GitHub"}</a>` : ""}
+            ${entry.demo ? `<a class="inline-button inline-button-primary" href="${escapeHtml(entry.demo)}" target="_blank" rel="noopener noreferrer">live</a>` : ""}
+            ${entry.github ? `<a class="inline-button" href="${escapeHtml(entry.github)}" target="_blank" rel="noopener noreferrer">${entry.github.includes("git.sowinski.dev") ? "gitea" : "github"}</a>` : ""}
           </div>
         </div>
         <article class="entry-content">
@@ -328,7 +355,7 @@
         <div class="entry-empty">
           <p class="eyebrow">Not found</p>
           <h1 class="entry-title">${escapeHtml(error.message)}</h1>
-          <a class="entry-back" href="./projects.html">Back to projects</a>
+          <a class="entry-back" href="./projects.html">cd ../projects</a>
         </div>
       `;
     }
