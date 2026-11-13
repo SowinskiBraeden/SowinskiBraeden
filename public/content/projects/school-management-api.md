@@ -6,7 +6,7 @@ label: Project
 date: 2023-09-01
 status: Stale
 featured: false
-order: 9
+order: 10
 github: https://git.sowinski.dev/SowinskiBraeden/school-management-api
 tags: Go, API, Documentation, Education Tech
 ---

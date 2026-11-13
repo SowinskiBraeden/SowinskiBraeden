@@ -6,7 +6,7 @@ label: Project
 date: 2026-11-13
 status: Active
 featured: true
-order: 4
+order: 5
 github: https://git.sowinski.dev/SowinskiBraeden/traffic-lights
 demo: https://sowinskibraeden.github.io/traffic-lights/
 tags: Rust, WebAssembly, JavaScript, HTML, Simulation

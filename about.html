@@ -9,7 +9,7 @@
   <meta name='keywords' content="Braeden Sowinski, sowinski.dev, about, software engineer, backend systems, BCIT" />
   <meta name='viewport' content='width=device-width, initial-scale=1.0'>
   <meta name='robots' content='index, follow'>
-  <meta name='theme-color' content='#1d1e20'>
+  <meta name='theme-color' content='#0c0d10'>
   <link rel='canonical' href='https://sowinski.dev/about.html'>
   <meta property='og:type' content='profile'>
   <meta property='og:title' content='About Braeden Sowinski | Software Engineer'>
@@ -67,38 +67,20 @@
     }
   </script>
 
+  <link rel="icon" type="image/svg+xml" href="./public/images/favicon.svg">
   <link rel="stylesheet" href="./public/css/style.css">
   <link rel="stylesheet" href="./public/css/about.css">
 </head>
 
-<body class="js-stop-transition">
-  <header class="header">
+<body data-page="about">
+  <canvas id="ascii-bg" aria-hidden="true"></canvas>
+  <header class="header surface">
     <nav class="nav">
       <div class="logo">
         <a href="./" title="sowinski.dev (Alt + H)">
           <img src="https://avatars.githubusercontent.com/u/48144618?v=4" alt="Braeden Sowinski profile photo" style="border-radius:50%;"
             aria-label="Braeden Sowinski profile photo" height="32">sowinski.dev
         </a>
-        <span class="logo-switches">
-          <button id="theme-toggle" accesskey="t" title="(Alt + T)">
-            <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
-            </svg>
-            <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="5" />
-              <line x1="12" y1="1" x2="12" y2="3" />
-              <line x1="12" y1="21" x2="12" y2="23" />
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-              <line x1="1" y1="12" x2="3" y2="12" />
-              <line x1="21" y1="12" x2="23" y2="12" />
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-            </svg>
-          </button>
-        </span>
       </div>
       <ul id="menu" class="nav__links">
         <li id="home-link">
@@ -132,21 +114,25 @@
 
   <main class="container page-shell">
     <div class="left-content">
-      <section id="profile">
-        <img src="https://avatars.githubusercontent.com/u/48144618" class="profile" alt="Braeden Sowinski profile photo">
-        <div class="profile-sub">
-          <h1 class="profile-name">Braeden Sowinski</h1>
-          <p class="des profile-role">
-            Software Engineer &amp; Systems Admin | CST Student @ BCIT | C4A President
-          </p>
-          <p class="des profile-focus">
-            Backend systems, APIs, data-driven software, and low-level problem solving
-          </p>
+      <section id="profile" class="surface">
+        <h2 class="panel__bar">Profile</h2>
+        <div class="panel__body">
+          <img src="https://avatars.githubusercontent.com/u/48144618" class="profile" alt="Braeden Sowinski profile photo">
+          <div class="profile-sub">
+            <h1 class="profile-name">Braeden Sowinski</h1>
+            <p class="des profile-role">
+              Software Engineer &amp; Systems Admin | CST Student @ BCIT | C4A President
+            </p>
+            <p class="des profile-focus">
+              Backend systems, APIs, data-driven software, and low-level problem solving
+            </p>
+          </div>
         </div>
       </section>
-      <section id="skills">
-        <h3>Skills</h3>
-        <ul class="text skills-list">
+      <section id="skills" class="surface">
+        <h2 class="panel__bar">Skills</h2>
+        <div class="panel__body">
+          <ul class="text skills-list">
           <li>Java, C, Go, OCaml</li>
           <li>JavaScript and Node.js</li>
           <li>Python3+</li>
@@ -160,67 +146,71 @@
           <li>Oral & Written Communication</li>
           <li>Team Collaboration & Adaptability</li>
         </ul>
+        </div>
       </section>
     </div>
 
-    <section class="about" id="about">
-      <h2 class="title">About Me</h2>
-      <p class="text">
-        I'm Braeden Sowinski, a Computer Systems Technology student at
-        <abbr title="British Columbia Institute of Technology">BCIT</abbr> focused on backend development,
-        systems administration, and building practical software that solves real problems.
-      </p>
+    <section class="about surface" id="about">
+      <h2 class="panel__bar title">About</h2>
+      <div class="panel__body">
+        <p class="text">
+          I'm Braeden Sowinski, a Computer Systems Technology student at
+          <abbr title="British Columbia Institute of Technology">BCIT</abbr> focused on backend development,
+          systems administration, and building practical software that solves real problems.
+        </p>
 
-      <p class="text">
-        My work spans APIs, full-stack applications, data-driven tools, server infrastructure,
-        and software built around real users and workflows. Through personal projects, freelance work,
-        collaborative BCIT projects, and open-source development, I’ve built experience with C, Go, Java,
-        JavaScript, TypeScript, Python, Docker, MongoDB, PostgreSQL, and Debian-based systems.
-      </p>
+        <p class="text">
+          My work spans APIs, full-stack applications, data-driven tools, server infrastructure,
+          and software built around real users and workflows. Through personal projects, freelance work,
+          collaborative BCIT projects, and open-source development, I’ve built experience with C, Go, Java,
+          JavaScript, TypeScript, Python, Docker, MongoDB, PostgreSQL, and Debian-based systems.
+        </p>
 
-      <p class="text">
-        Outside of my own projects and coursework, I’m involved in BCIT’s student tech community as
-        President of Coding 4 All (C4A) Club. In this role, I help organize events, workshops, and student-focused
-        opportunities alongside the BCIT Computing Club, with the goal of helping more students learn,
-        build, and connect.
-      </p>
+        <p class="text">
+          Outside of my own projects and coursework, I’m involved in BCIT’s student tech community as
+          President of Coding 4 All (C4A) Club. In this role, I help organize events, workshops, and student-focused
+          opportunities alongside the BCIT Computing Club, with the goal of helping more students learn,
+          build, and connect.
+        </p>
 
-      <p class="text" style="margin-bottom: 0;">
-        I’m especially interested in backend systems, infrastructure, analytics, and practical tools
-        that turn messy real-world problems into clean, usable software.
-      </p>
+        <p class="text" style="margin-bottom: 0;">
+          I’m especially interested in backend systems, infrastructure, analytics, and practical tools
+          that turn messy real-world problems into clean, usable software.
+        </p>
+      </div>
     </section>
 
-    <section class="honors" id="honors">
-      <h2 class="title">Highlights</h2>
+    <section class="honors surface" id="honors">
+      <h2 class="panel__bar title">Highlights</h2>
+      <div class="panel__body">
+        <dl>
+          <dt class="text"><b>Red Team Hackathon - 3rd Place</b></dt>
+          <dd class="text">
+            Team Cerberus Gate earned a third-place finish at the inaugural Red Team Hackathon for building a working
+            prototype around signal classification and emitter tracking.
+            <a class="honor-inline-link" href="/entry.html?type=updates&slug=red-team-hackathon-2026">Read the full write-up</a>
+            <div class="honor-subitem">
+              <span class="honor-subitem__label">Additional recognition</span>
+              <p class="honor-subitem__text">Best Dressed Award at the inaugural Red Team Hackathon.</p>
+            </div>
+          </dd>
 
-      <dl>
-        <dt class="text"><b>Red Team Hackathon - 3rd Place</b></dt>
-        <dd class="text">
-          Team Cerberus Gate earned a third-place finish at the inaugural Red Team Hackathon for building a working
-          prototype around signal classification and emitter tracking.
-          <a class="honor-inline-link" href="/entry.html?type=updates&slug=red-team-hackathon-2026">Read the full write-up</a>
-          <div class="honor-subitem">
-            <span class="honor-subitem__label">Additional recognition</span>
-            <p class="honor-subitem__text">Best Dressed Award at the inaugural Red Team Hackathon.</p>
-          </div>
-        </dd>
+          <dt class="text"><b>Capstone Project Recognition</b></dt>
+          <dd class="text">
+            Issued by <abbr title="Sullivan Heights Secondary School">SHSS</abbr> for work on schedule-generating
+            software used to produce student schedules and master timetables.
+          </dd>
 
-        <dt class="text"><b>Capstone Project Recognition</b></dt>
-        <dd class="text">
-          Issued by <abbr title="Sullivan Heights Secondary School">SHSS</abbr> for work on schedule-generating
-          software used to produce student schedules and master timetables.
-        </dd>
-
-        <dt class="text"><b>Master Digital Crafter</b></dt>
-        <dd class="text">
-          Issued by <abbr title="Sullivan Heights Secondary School">SHSS</abbr> for excellence in Web Development 10
-          and Software Engineering 11/12.
-        </dd>
-      </dl>
+          <dt class="text"><b>Master Digital Crafter</b></dt>
+          <dd class="text">
+            Issued by <abbr title="Sullivan Heights Secondary School">SHSS</abbr> for excellence in Web Development 10
+            and Software Engineering 11/12.
+          </dd>
+        </dl>
+      </div>
     </section>
 
-    <footer class="footer flex-container">
+    <footer class="footer flex-container surface">
       <p>Get in touch with me!</p>
       <div class="social-icons">
         <a class="icon" href="https://www.linkedin.com/in/SowinskiBraeden" target="_blank" rel="noopener noreferrer me"
@@ -249,7 +239,7 @@
   </main>
 
   <script src="./public/scripts/mobile.js"></script>
-  <script src="./public/scripts/theme.js"></script>
+  <script src="./public/scripts/ascii-bg.js"></script>
 </body>
 
 </html>

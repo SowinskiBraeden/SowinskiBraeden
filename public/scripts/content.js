@@ -136,7 +136,7 @@
     const links = [];
     const sourceLabel = entry.github && entry.github.includes("git.sowinski.dev") ? "Gitea" : "GitHub";
 
-    links.push(`<a class="${className} ${className}-primary" href="./entry.html?type=${encodeURIComponent(entry.type)}&slug=${encodeURIComponent(entry.slug)}">Read More</a>`);
+    links.push(`<a class="${className} ${className}-primary" href="./entry.html?type=${encodeURIComponent(entry.type)}&slug=${encodeURIComponent(entry.slug)}">Details</a>`);
 
     if (entry.demo) {
       links.push(`<a class="${className}" href="${escapeHtml(entry.demo)}" target="_blank" rel="noopener noreferrer">Live</a>`);
@@ -148,15 +148,14 @@
   };
 
   const createCard = (entry) => {
-    const formattedDate = formatDate(entry.date);
     const featuredClass = entry.featured ? " featured" : "";
     const anchorId = entry.slug ? ` id="${escapeHtml(entry.slug)}"` : "";
 
     return `
-      <article class="content-card${featuredClass}"${anchorId}>
+      <article class="content-card surface${featuredClass}"${anchorId}>
         <div class="card-meta">
           <span class="card-kicker">${escapeHtml(entry.label || entry.type)}</span>
-          ${formattedDate ? `<span class="card-date">${escapeHtml(formattedDate)}</span>` : ""}
+          ${entry.date ? `<span class="card-date">${escapeHtml(entry.date)}</span>` : ""}
         </div>
         <h3>${escapeHtml(entry.title)}</h3>
         <p class="card-summary">${escapeHtml(entry.summary || "")}</p>
@@ -164,6 +163,15 @@
         ${renderLinks(entry, "card-link")}
       </article>
     `;
+  };
+
+  const setSectionCount = (countId, entries) => {
+    const element = document.getElementById(countId);
+    if (!element) {
+      return;
+    }
+
+    element.textContent = `${entries.length} ${entries.length === 1 ? "entry" : "entries"}`;
   };
 
   const renderSection = (containerId, entries, emptyMessage) => {
@@ -201,7 +209,7 @@
         card.classList.toggle("is-hidden", !expanded && index >= defaultVisibleCount);
       });
 
-      toggleButton.textContent = expanded ? "Show Fewer Projects" : "Show More Projects";
+      toggleButton.textContent = expanded ? "Show fewer projects" : "Show more projects";
       toggleButton.setAttribute("aria-expanded", String(expanded));
     };
 
@@ -255,8 +263,12 @@
       const index = await getIndex();
       const sortedProjects = [...(index.projects || [])].sort(compareByPriorityOrder);
       renderSection("projects-grid", sortedProjects, "No projects added yet.");
+      setSectionCount("projects-count", sortedProjects);
       initProjectsToggle(sortedProjects);
-      renderSection("updates-grid", [...(index.updates || [])].sort(compareByNewestDate), "No updates added yet.");
+
+      const sortedUpdates = [...(index.updates || [])].sort(compareByNewestDate);
+      renderSection("updates-grid", sortedUpdates, "No updates added yet.");
+      setSectionCount("updates-count", sortedUpdates);
     } catch (error) {
       renderSection("projects-grid", [], error.message);
       renderSection("updates-grid", [], error.message);
@@ -279,7 +291,7 @@
           <div class="entry-empty">
             <p class="eyebrow">Not found</p>
             <h1 class="entry-title">This entry could not be loaded.</h1>
-            <a class="entry-back" href="./projects.html">Back to projects</a>
+            <a class="entry-back" href="./projects.html">&larr; Back to projects</a>
           </div>
         `;
         return;
@@ -305,11 +317,10 @@
 
       shell.innerHTML = `
         <div class="entry-header">
-          <a class="entry-back" href="./projects.html">Back to projects</a>
+          <a class="entry-back" href="./projects.html">&larr; Back to projects</a>
           <div class="entry-meta">
             <span class="entry-pill entry-pill-primary">${escapeHtml(entry.label || entry.type)}</span>
             ${entry.date ? `<span class="entry-pill entry-pill-secondary">${escapeHtml(formatDate(entry.date))}</span>` : ""}
-            ${entry.status ? `<span class="entry-pill entry-pill-secondary">${escapeHtml(entry.status)}</span>` : ""}
           </div>
           <h1 class="entry-title">${escapeHtml(entry.title)}</h1>
           <p class="entry-summary">${escapeHtml(entry.summary || "")}</p>
@@ -328,7 +339,7 @@
         <div class="entry-empty">
           <p class="eyebrow">Not found</p>
           <h1 class="entry-title">${escapeHtml(error.message)}</h1>
-          <a class="entry-back" href="./projects.html">Back to projects</a>
+          <a class="entry-back" href="./projects.html">&larr; Back to projects</a>
         </div>
       `;
     }

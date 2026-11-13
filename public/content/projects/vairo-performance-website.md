@@ -6,7 +6,7 @@ label: Project
 date: 2026-03-01
 status: Client Work
 featured: true
-order: 7
+order: 8
 demo: https://vairo-performance.com
 tags: Freelance, Web Design, Domain Setup, Client Work
 ---

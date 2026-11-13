@@ -9,7 +9,7 @@
   <meta name='keywords' content="Braeden Sowinski, sowinski.dev, projects, updates, portfolio, software engineer, BCIT" />
   <meta name='viewport' content='width=device-width, initial-scale=1.0'>
   <meta name='robots' content='index, follow'>
-  <meta name='theme-color' content='#1d1e20'>
+  <meta name='theme-color' content='#0c0d10'>
   <link rel='canonical' href='https://sowinski.dev/projects.html'>
   <meta property='og:type' content='website'>
   <meta property='og:title' content='Braeden Sowinski Projects and Updates | Software Portfolio'>
@@ -43,38 +43,20 @@
     }
   </script>
 
+  <link rel="icon" type="image/svg+xml" href="./public/images/favicon.svg">
   <link rel="stylesheet" href="./public/css/style.css">
   <link rel="stylesheet" href="./public/css/projects.css">
 </head>
 
-<body class="js-stop-transition">
-  <header class="header">
+<body data-page="projects">
+  <canvas id="ascii-bg" aria-hidden="true"></canvas>
+  <header class="header surface">
     <nav class="nav">
       <div class="logo">
         <a href="./" title="sowinski.dev (Alt + H)">
           <img src="https://avatars.githubusercontent.com/u/48144618?v=4" alt="Braeden Sowinski profile photo" style="border-radius:50%;"
             aria-label="Braeden Sowinski profile photo" height="32">sowinski.dev
         </a>
-        <span class="logo-switches">
-          <button id="theme-toggle" accesskey="t" title="(Alt + T)">
-            <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
-            </svg>
-            <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="5" />
-              <line x1="12" y1="1" x2="12" y2="3" />
-              <line x1="12" y1="21" x2="12" y2="23" />
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-              <line x1="1" y1="12" x2="3" y2="12" />
-              <line x1="21" y1="12" x2="23" y2="12" />
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-            </svg>
-          </button>
-        </span>
       </div>
       <ul id="menu" class="nav__links">
         <li id="home-link">
@@ -108,7 +90,6 @@
 
   <main class="projects-page page-shell">
     <section class="projects-hero">
-      <p class="eyebrow">Projects & Updates</p>
       <h1>Braeden Sowinski projects, milestones, and technical writeups.</h1>
       <p class="projects-intro">
         A collection of backend, infrastructure, data-driven, and full-stack projects,
@@ -118,27 +99,27 @@
 
     <section class="content-section">
       <div class="section-heading">
-        <div>
-          <p class="eyebrow">Portfolio</p>
-          <h2>Selected Projects</h2>
+        <h2>Selected Projects</h2>
+        <div class="section-heading__right">
+          <span id="projects-count" class="section-count"></span>
+          <a class="section-link" href="https://git.sowinski.dev/SowinskiBraeden" target="_blank" rel="noopener noreferrer">Gitea</a>
         </div>
-        <a class="section-link" href="https://git.sowinski.dev/SowinskiBraeden" target="_blank" rel="noopener noreferrer">View Gitea</a>
       </div>
       <div id="projects-grid" class="content-grid">
         <p class="loading-state">Loading projects...</p>
       </div>
       <div id="projects-toggle-shell" class="projects-toggle-shell" hidden>
         <button id="projects-toggle" class="projects-toggle" type="button" aria-expanded="false">
-          Show More Projects
+          Show more projects
         </button>
       </div>
     </section>
 
     <section class="content-section updates-section">
       <div class="section-heading">
-        <div>
-          <p class="eyebrow">Recent</p>
-          <h2>Updates & Achievements</h2>
+        <h2>Updates &amp; Achievements</h2>
+        <div class="section-heading__right">
+          <span id="updates-count" class="section-count"></span>
         </div>
       </div>
       <div id="updates-grid" class="content-grid updates-grid">
@@ -146,7 +127,7 @@
       </div>
     </section>
 
-    <footer class="footer flex-container site-footer">
+    <footer class="footer flex-container site-footer surface">
       <p>Get in touch with me!</p>
       <div class="social-icons">
         <a class="icon" href="https://www.linkedin.com/in/SowinskiBraeden" target="_blank" rel="noopener noreferrer me"
@@ -175,7 +156,7 @@
   </main>
 
   <script src="./public/scripts/mobile.js"></script>
-  <script src="./public/scripts/theme.js"></script>
+  <script src="./public/scripts/ascii-bg.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="./public/scripts/content.js"></script>
   <script>
