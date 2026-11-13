@@ -4,7 +4,7 @@
       "title": "ReforgerMods.net",
       "slug": "reforger-mods-api",
       "type": "projects",
-      "summary": "An API and data platform for the Arma Reforger ecosystem. I built and operate a production API handling 100K+ requests a day, with API key auth, rate limiting, caching, monitoring, third-party integrations, and paying customers.",
+      "summary": "An API and data platform for the Arma Reforger ecosystem. I built and operate a production service handling 500K+ requests a day, with API key auth, rate limiting, caching, monitoring, third-party integrations, and paying customers.",
       "label": "Project",
       "date": "2026-07-06",
       "status": "Active",
