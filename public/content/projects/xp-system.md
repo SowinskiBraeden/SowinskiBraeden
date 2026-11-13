@@ -6,7 +6,7 @@ label: Project
 date: 2021-05-01
 status: Early Project - Stale
 featured: false
-order: 8
+order: 10
 github: https://git.sowinski.dev/SowinskiBraeden/XP-System
 tags: Web App, Education Tech, Gamification
 ---

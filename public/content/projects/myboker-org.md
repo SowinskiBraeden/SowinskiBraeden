@@ -8,7 +8,7 @@ status: Active
 featured: true
 order: 2
 github: https://git.sowinski.dev/SowinskiBraeden/boker
-live: https://myboker.org
+demo: https://myboker.org
 tags: Python, Flask, Jinja, Chart.js, PostgreSQL, Analytics
 ---
 
