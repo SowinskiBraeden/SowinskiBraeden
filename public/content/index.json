@@ -55,7 +55,7 @@
       "github": "https://git.sowinski.dev/SowinskiBraeden/boker",
       "demo": "https://myboker.org",
       "featured": true,
-      "order": 3,
+      "order": 4,
       "tags": [
         "Python",
         "Flask",
@@ -77,7 +77,7 @@
       "github": "https://git.sowinski.dev/SowinskiBraeden/dayz-reforger",
       "demo": null,
       "featured": true,
-      "order": 4,
+      "order": 5,
       "tags": [
         "Node.js",
         "Discord.js",
@@ -98,7 +98,7 @@
       "github": "https://git.sowinski.dev/SowinskiBraeden/traffic-lights",
       "demo": "https://sowinskibraeden.github.io/traffic-lights/",
       "featured": true,
-      "order": 5,
+      "order": 3,
       "tags": [
         "Rust",
         "WebAssembly",
