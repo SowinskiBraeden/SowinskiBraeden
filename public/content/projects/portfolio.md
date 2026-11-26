@@ -6,7 +6,7 @@ label: Project
 date: 2026-03-14
 status: Active
 featured: false
-order: 6
+order: 9
 github: https://git.sowinski.dev/SowinskiBraeden/SowinskiBraeden
 tags: HTML, CSS, JavaScript, Portfolio
 ---

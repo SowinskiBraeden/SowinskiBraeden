@@ -4,7 +4,7 @@
       "title": "ReforgerMods.net",
       "slug": "reforger-mods-api",
       "type": "projects",
-      "summary": "An API and data platform for the Arma Reforger ecosystem. I built and operate a production API handling 100K+ requests a day, with API key auth, rate limiting, caching, monitoring, third-party integrations, and paying customers.",
+      "summary": "An API and data platform for the Arma Reforger ecosystem. I built and operate a production service handling 500K+ requests a day, with API key auth, rate limiting, caching, monitoring, third-party integrations, and paying customers.",
       "label": "Project",
       "date": "2026-07-06",
       "status": "Active",
@@ -43,26 +43,6 @@
         "Developer Tools"
       ],
       "path": "./public/content/projects/git-fleet.md"
-    },
-    {
-      "title": "Schedule Generator App",
-      "slug": "schedule-generator-app",
-      "type": "projects",
-      "summary": "A desktop application to interact with my schedule generator algorithm. The algorithm is written in Python and generates master and student timetables.",
-      "label": "Project",
-      "date": "2023-08-01",
-      "status": "Completed",
-      "github": "https://git.sowinski.dev/SowinskiBraeden/ScheduleGeneratorApp",
-      "demo": null,
-      "featured": true,
-      "order": 3,
-      "tags": [
-        "Python",
-        "Desktop App",
-        "Scheduling",
-        "Data Processing"
-      ],
-      "path": "./public/content/projects/schedule-generator-app.md"
     },
     {
       "title": "myboker.org",
@@ -108,24 +88,45 @@
       "path": "./public/content/projects/dayz-reforger-bot.md"
     },
     {
-      "title": "Vairo Performance Website",
-      "slug": "vairo-performance-website",
+      "title": "Traffic Light Simulation",
+      "slug": "traffic-lights",
       "type": "projects",
-      "summary": "A freelance website project for Vairo Performance, including site design, content structure, domain setup, and launch support for a professional online presence.",
+      "summary": "A traffic light intersection simulation with the core logic written in Rust and compiled to WebAssembly, driven by a JavaScript and HTML front end.",
       "label": "Project",
-      "date": "2026-03-01",
-      "status": "Client Work",
-      "github": null,
-      "demo": "https://vairo-performance.com",
+      "date": "2026-11-13",
+      "status": "Active",
+      "github": "https://git.sowinski.dev/SowinskiBraeden/traffic-lights",
+      "demo": "https://sowinskibraeden.github.io/traffic-lights/",
+      "featured": true,
+      "order": 3,
+      "tags": [
+        "Rust",
+        "WebAssembly",
+        "JavaScript",
+        "HTML",
+        "Simulation"
+      ],
+      "path": "./public/content/projects/traffic-lights.md"
+    },
+    {
+      "title": "Schedule Generator App",
+      "slug": "schedule-generator-app",
+      "type": "projects",
+      "summary": "A desktop application to interact with my schedule generator algorithm. The algorithm is written in Python and generates master and student timetables.",
+      "label": "Project",
+      "date": "2023-08-01",
+      "status": "Completed",
+      "github": "https://git.sowinski.dev/SowinskiBraeden/ScheduleGeneratorApp",
+      "demo": null,
       "featured": true,
       "order": 6,
       "tags": [
-        "Freelance",
-        "Web Design",
-        "Domain Setup",
-        "Client Work"
+        "Python",
+        "Desktop App",
+        "Scheduling",
+        "Data Processing"
       ],
-      "path": "./public/content/projects/vairo-performance-website.md"
+      "path": "./public/content/projects/schedule-generator-app.md"
     },
     {
       "title": "Lines Police CAD",
@@ -148,6 +149,26 @@
       "path": "./public/content/projects/lines-police-cad.md"
     },
     {
+      "title": "Vairo Performance Website",
+      "slug": "vairo-performance-website",
+      "type": "projects",
+      "summary": "A freelance website project for Vairo Performance, including site design, content structure, domain setup, and launch support for a professional online presence.",
+      "label": "Project",
+      "date": "2026-03-01",
+      "status": "Client Work",
+      "github": null,
+      "demo": "https://vairo-performance.com",
+      "featured": true,
+      "order": 8,
+      "tags": [
+        "Freelance",
+        "Web Design",
+        "Domain Setup",
+        "Client Work"
+      ],
+      "path": "./public/content/projects/vairo-performance-website.md"
+    },
+    {
       "title": "Portfolio",
       "slug": "portfolio",
       "type": "projects",
@@ -158,7 +179,7 @@
       "github": "https://git.sowinski.dev/SowinskiBraeden/SowinskiBraeden",
       "demo": null,
       "featured": false,
-      "order": 8,
+      "order": 9,
       "tags": [
         "HTML",
         "CSS",
@@ -178,7 +199,7 @@
       "github": "https://git.sowinski.dev/SowinskiBraeden/school-management-api",
       "demo": null,
       "featured": false,
-      "order": 9,
+      "order": 10,
       "tags": [
         "Go",
         "API",
@@ -198,7 +219,7 @@
       "github": "https://git.sowinski.dev/SowinskiBraeden/XP-System",
       "demo": null,
       "featured": false,
-      "order": 10,
+      "order": 11,
       "tags": [
         "Web App",
         "Education Tech",

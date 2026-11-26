@@ -6,9 +6,9 @@ label: Project
 date: 2026-06-28
 status: Active
 featured: true
-order: 2
+order: 4
 github: https://git.sowinski.dev/SowinskiBraeden/boker
-live: https://myboker.org
+demo: https://myboker.org
 tags: Python, Flask, Jinja, Chart.js, PostgreSQL, Analytics
 ---
 

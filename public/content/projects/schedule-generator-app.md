@@ -6,7 +6,7 @@ label: Project
 date: 2023-08-01
 status: Completed
 featured: true
-order: 1
+order: 6
 github: https://git.sowinski.dev/SowinskiBraeden/ScheduleGeneratorApp
 tags: Python, Desktop App, Scheduling, Data Processing
 ---

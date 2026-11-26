@@ -10,11 +10,14 @@
   <a href="https://www.linkedin.com/in/sowinskibraeden"><img src="https://img.shields.io/badge/linkedin-eb5234?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 </p>
 
-I like building backend services, APIs, developer tools, and self-hosted systems. Most of my work ends up somewhere around Linux, servers, networking, databases, and making small tools that solve real problems.
+I like building backend services, APIs, developer tools, and self-hosted systems. Most of my work ends up somewhere around Linux, servers, networking, databases, data-processing and making small tools that solve real problems.
 
-| Backend | Systems | Operations |
-| --- | --- | --- |
-| REST APIs, services, data models | Linux, networking, lower-level work | Docker, CI/CD, Nginx, observability |
+## Currently
+
+- Running [reforgermods.net](https://reforgermods.net), a production API/data platform for the Arma Reforger ecosystem handling 500K+ requests/day, with paying customers on top of a free tier.
+- Demoing [traffic light controller](https://sowinskibraeden.github.io/traffic-lights/), A Rust/Web Assembly demo simulating a basic 8-phase traffic controller with variable inputs and configurations.
+- Building [git-fleet](https://git.sowinski.dev/SowinskiBraeden/git-fleet), an OCaml CLI for keeping a repo mirrored across multiple Git remotes.
+- Running [myboker.org](https://myboker.org), a home poker league tracker built around an append-only event ledger.
 
 ## Skills
 
@@ -25,7 +28,9 @@ I like building backend services, APIs, developer tools, and self-hosted systems
 [![JavaScript](https://img.shields.io/badge/javascript-black?style=for-the-badge&logo=javascript)](https://github.com/SowinskiBraeden)
 [![TypeScript](https://img.shields.io/badge/typescript-black?style=for-the-badge&logo=typescript)](https://github.com/SowinskiBraeden)
 [![Python](https://img.shields.io/badge/python-black?style=for-the-badge&logo=python)](https://github.com/SowinskiBraeden)
+[![Rust](https://img.shields.io/badge/rust-black?style=for-the-badge&logo=rust)](https://github.com/SowinskiBraeden)
 [![OCaml](https://img.shields.io/badge/ocaml-black?style=for-the-badge&logo=ocaml)](https://github.com/SowinskiBraeden)
+[![Elixir](https://img.shields.io/badge/elixir-black?style=for-the-badge&logo=elixir)](https://github.com/SowinskiBraeden)
 [![SQL](https://img.shields.io/badge/sql-black?style=for-the-badge&logo=postgresql)](https://github.com/SowinskiBraeden)
 [![Bash](https://img.shields.io/badge/bash-black?style=for-the-badge&logo=gnubash)](https://github.com/SowinskiBraeden)
 
@@ -47,7 +52,7 @@ I like building backend services, APIs, developer tools, and self-hosted systems
 
 ## Learning
 
-Currently spending more time with Elixir, Erlang, Rust, distributed systems, and lower-level backend work.
+Currently spending more time with Erlang, distributed systems, and lower-level backend work.
 
 <details>
   <summary><b>GitHub Stats</b></summary>

@@ -6,7 +6,7 @@ label: Project
 date: 2026-10-17
 status: Active
 featured: true
-order: 1
+order: 2
 github: https://git.sowinski.dev/SowinskiBraeden/git-fleet
 tags: OCaml, CLI, Git, Dune, Developer Tools
 ---

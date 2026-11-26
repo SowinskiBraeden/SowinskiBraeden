@@ -6,7 +6,7 @@ label: Project
 date: 2024-11-08
 status: Active
 featured: true
-order: 3
+order: 5
 github: https://git.sowinski.dev/SowinskiBraeden/dayz-reforger
 tags: Node.js, Discord.js, MongoDB, Analytics, Nitrado
 ---
