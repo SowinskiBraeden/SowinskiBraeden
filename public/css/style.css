@@ -18,6 +18,7 @@
     --ascii-base: #99a2b4;
     --ascii-accent: #eb5234;
     --ascii-dim: #5f6675;
+    --ascii-emblem: #efe7d6;
     --radius: 7px;
     --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
     --mono:
@@ -184,26 +185,30 @@ pre {
 
 .logo a::before {
     content: "~/";
+    margin-right: -7px;
     color: var(--secondary);
     font-weight: 400;
 }
 
-.logo a img {
+/* 9x12 bitmap S at 1:1 pixels, so it sits at the text's height like a glyph. */
+.logo a .logo__mark {
     display: block;
     pointer-events: none;
-    border-radius: 3px !important;
-    width: 22px;
-    height: 22px;
-    border: 1px solid var(--border);
-    transition: border-color 0.2s var(--ease);
+    width: 9px;
+    height: 12px;
+    image-rendering: pixelated;
+    transition:
+        transform 0.2s var(--ease),
+        filter 0.2s var(--ease);
 }
 
 .logo a:hover {
     color: var(--secondary);
 }
 
-.logo a:hover img {
-    border-color: rgba(235, 82, 52, 0.5);
+.logo a:hover .logo__mark {
+    transform: translateY(-1px);
+    filter: drop-shadow(0 0 6px rgba(235, 82, 52, 0.45));
 }
 
 #menu {
@@ -419,32 +424,38 @@ body.menu-open .overlay * {
     margin-left: 8px;
 }
 
-/* Photo and contact row stack in a left column, both pinned to the top,
-   with the text column beside them. */
+/* ASCII emblem on the left, terminal output on the right. */
 .term__body {
     display: grid;
-    grid-template-columns: 164px 1fr;
-    grid-template-areas:
-        "photo stream"
-        "contact stream";
-    grid-template-rows: auto auto;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "photo stream";
     align-content: start;
     column-gap: 30px;
     row-gap: 16px;
     padding: 32px 30px 34px;
 }
 
-.term__avatar {
+/* Neofetch-style ASCII emblem. Generated from public/images/logo.svg:
+   e = outline, h = lit bevel, f = fill, s = shaded bevel, d = drop shadow. */
+.term__logo {
     grid-area: photo;
-    width: 164px;
-    height: 164px;
-    object-fit: cover;
-    border-radius: var(--radius);
-    border: 1px solid var(--border-strong);
-    box-shadow:
-        var(--shadow),
-        0 0 0 6px rgba(235, 82, 52, 0.05);
+    align-self: center;
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 9px;
+    line-height: 10px;
+    letter-spacing: 0;
+    white-space: pre;
+    user-select: none;
+    color: var(--ascii-emblem);
+    text-shadow: 0 0 12px rgba(243, 236, 220, 0.12);
 }
+
+.term__logo .s-e { color: var(--secondary); }
+.term__logo .s-h { color: var(--bright); }
+.term__logo .s-f { color: var(--ascii-emblem); }
+.term__logo .s-s { color: #a59f92; }
+.term__logo .s-d { color: var(--ascii-dim); }
 
 .term__stream {
     grid-area: stream;
@@ -496,13 +507,6 @@ body.menu-open .overlay * {
     font-size: 12px;
 }
 
-.hero-actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 22px;
-}
-
 .button {
     display: inline-flex;
     align-items: center;
@@ -532,6 +536,52 @@ body.menu-open .overlay * {
     border-color: var(--secondary);
     background: rgba(235, 82, 52, 0.22);
     box-shadow: 0 10px 30px rgba(235, 82, 52, 0.26);
+}
+
+/* Page buttons and icon-only social buttons share one row, same height. */
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.hero-actions__divider {
+    align-self: center;
+    width: 1px;
+    height: 22px;
+    margin: 0 4px;
+    background: var(--border-strong);
+}
+
+.hero-actions .social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    min-width: 36px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bar);
+    color: var(--muted);
+    transition:
+        color 0.2s var(--ease),
+        border-color 0.2s var(--ease),
+        background-color 0.2s var(--ease),
+        transform 0.2s var(--ease);
+}
+
+.hero-actions .social-link svg {
+    width: 16px;
+    height: 16px;
+}
+
+.hero-actions .social-link:hover {
+    color: var(--secondary);
+    border-color: rgba(235, 82, 52, 0.45);
+    background: rgba(235, 82, 52, 0.08);
+    transform: translateY(-1px);
 }
 
 .caret {
@@ -579,47 +629,6 @@ body.menu-open .overlay * {
 }
 
 /* The landing page gets large icon buttons for contact. */
-.hero-social {
-    grid-area: contact;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 0;
-    width: 164px;
-}
-
-.hero-social .social-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    color: var(--primary);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--bar);
-}
-
-.hero-social .social-link svg {
-    height: 20px;
-    width: 20px;
-    color: var(--muted);
-    transition:
-        color 0.2s var(--ease),
-        transform 0.2s var(--ease);
-}
-
-.hero-social .social-link:hover {
-    color: var(--bright);
-    border-color: rgba(235, 82, 52, 0.45);
-    background: rgba(235, 82, 52, 0.08);
-    transform: translateY(-2px);
-    box-shadow: 0 10px 26px rgba(235, 82, 52, 0.16);
-}
-
-.hero-social .social-link:hover svg {
-    color: var(--secondary);
-    transform: scale(1.08);
-}
 
 /* ---------------------------------------------------------------- footer */
 
@@ -654,7 +663,7 @@ body.menu-open .overlay * {
 
 @media only screen and (max-width: 860px) {
     #menu,
-    .term__avatar {
+    .term__logo {
         display: none;
     }
 
@@ -670,24 +679,13 @@ body.menu-open .overlay * {
 
     .term__body {
         grid-template-columns: 1fr;
-        grid-template-areas:
-            "stream"
-            "contact";
+        grid-template-areas: "stream";
         row-gap: 24px;
         padding: 26px 20px 28px;
     }
 
-    .hero-social {
-        width: auto;
-    }
-
     .page-shell {
         width: min(1120px, calc(100% - 20px));
-    }
-
-    .hero-social .social-link {
-        width: 44px;
-        height: 44px;
     }
 
     .footer {

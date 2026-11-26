@@ -1,7 +1,7 @@
 <h1 align="center">Braeden Sowinski</h1>
 
 <p align="center">
-  <i>Backend and systems-focused developer and BCIT Computer Systems Technology student.</i>
+  <i>Software Developer - Backend &amp; Infrastructure | CST Student @ BCIT</i>
 </p>
 
 <p align="center">
@@ -10,14 +10,13 @@
   <a href="https://www.linkedin.com/in/sowinskibraeden"><img src="https://img.shields.io/badge/linkedin-eb5234?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 </p>
 
-I like building backend services, APIs, developer tools, and self-hosted systems. Most of my work ends up somewhere around Linux, servers, networking, databases, data-processing and making small tools that solve real problems.
+I build and run backend services and APIs that other people use. Most of my work is in Go, Node.js and Python, running on Linux servers I set up and look after myself.
 
 ## Currently
 
-- Running [reforgermods.net](https://reforgermods.net), a production API/data platform for the Arma Reforger ecosystem handling 500K+ requests/day, with paying customers on top of a free tier.
-- Demoing [traffic light controller](https://sowinskibraeden.github.io/traffic-lights/), A Rust/Web Assembly demo simulating a basic 8-phase traffic controller with variable inputs and configurations.
-- Building [git-fleet](https://git.sowinski.dev/SowinskiBraeden/git-fleet), an OCaml CLI for keeping a repo mirrored across multiple Git remotes.
-- Running [myboker.org](https://myboker.org), a home poker league tracker built around an append-only event ledger.
+- Running [ReforgerMods.net](https://reforgermods.net), an API and data platform for Arma Reforger. About 13M requests a month, 1.8M of them from external API clients.
+- Running the [Lines Police CAD Discord bot](https://github.com/Lines-Police-CAD/lpc-bot), in about 5,450 Discord servers.
+- Building small tools in OCaml and Rust, like [git-fleet](https://github.com/SowinskiBraeden/git-fleet) and a [traffic light controller demo](https://sowinskibraeden.github.io/traffic-lights/).
 
 ## Skills
 
@@ -30,7 +29,6 @@ I like building backend services, APIs, developer tools, and self-hosted systems
 [![Python](https://img.shields.io/badge/python-black?style=for-the-badge&logo=python)](https://github.com/SowinskiBraeden)
 [![Rust](https://img.shields.io/badge/rust-black?style=for-the-badge&logo=rust)](https://github.com/SowinskiBraeden)
 [![OCaml](https://img.shields.io/badge/ocaml-black?style=for-the-badge&logo=ocaml)](https://github.com/SowinskiBraeden)
-[![Elixir](https://img.shields.io/badge/elixir-black?style=for-the-badge&logo=elixir)](https://github.com/SowinskiBraeden)
 [![SQL](https://img.shields.io/badge/sql-black?style=for-the-badge&logo=postgresql)](https://github.com/SowinskiBraeden)
 [![Bash](https://img.shields.io/badge/bash-black?style=for-the-badge&logo=gnubash)](https://github.com/SowinskiBraeden)
 
@@ -43,7 +41,6 @@ I like building backend services, APIs, developer tools, and self-hosted systems
 [![Git](https://img.shields.io/badge/git-black?style=for-the-badge&logo=git)](https://github.com/SowinskiBraeden)
 [![Nginx](https://img.shields.io/badge/nginx-black?style=for-the-badge&logo=nginx)](https://github.com/SowinskiBraeden)
 [![Gitea](https://img.shields.io/badge/gitea-black?style=for-the-badge&logo=gitea)](https://github.com/SowinskiBraeden)
-[![Grafana](https://img.shields.io/badge/grafana-black?style=for-the-badge&logo=grafana)](https://github.com/SowinskiBraeden)
 
 ### Operating Systems
 [![Debian](https://img.shields.io/badge/debian-black?style=for-the-badge&logo=debian)](https://github.com/SowinskiBraeden)

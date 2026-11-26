@@ -1,38 +1,47 @@
 ---
-title: DayZ Reforger Bot
+title: DayZ.R Discord Bot
 slug: dayz-reforger-bot
-summary: A large-scale Discord bot and backend system for parsing DayZ server logs, storing analytics data, and powering admin tools such as killfeeds, player stats, alarms, and server insights.
+summary: A free, open-source Discord bot for DayZ servers on Nitrado. It turned the server's admin logs into killfeeds, player stats, alarm zones and faction tools. Developed from Dec 2022 to early 2025.
 label: Project
-date: 2024-11-08
-status: Active
+date: 2022-12-01
+status: Discontinued
 featured: true
-order: 5
-github: https://git.sowinski.dev/SowinskiBraeden/dayz-reforger
-tags: Node.js, Discord.js, MongoDB, Analytics, Nitrado
+order: 4
+github: https://github.com/SowinskiBraeden/dayz-reforger
+tags: Node.js, discord.js, MongoDB, Log Parsing, Nitrado
 ---
 
-## Overview
+## Why It Existed
 
-DayZ Reforger is one of my largest personal software projects and one of the clearest examples of my interest in backend systems, data parsing, and practical tools built around real users.
+DayZ communities on Nitrado were paying for killfeed bots. DayZ.R was a free, open-source (MIT) alternative for killfeeds, alarms, player stats and faction tools. It started as a small bot for factions to pick armbands and grew from there.
 
-The project started as a Discord bot for DayZ server communities and grew into a larger system for processing Nitrado server logs, storing structured player and server data, and presenting useful information back to admins and players through Discord-based tools.
+## Log Pipeline
 
-## What It Does
+Nitrado only exposes in-game activity through the server's admin log (`.ADM`) file. Every 5 minutes, for each Discord server, the bot:
 
-The bot parses large volumes of raw server log data and turns it into usable features such as live killfeeds, player statistics, combat log detection, area alarms, faction armbands, and server activity insights.
+1. Lists the game server's config directory through the Nitrado API and downloads the newest `.ADM` file
+2. Finds the last line it processed and reads forward from there. That line is saved per server in MongoDB, so a restart doesn't replay the log.
+3. Matches each line against regular expressions for connects, disconnects, positions, hits and deaths
+4. Updates the player records in MongoDB as each event is read
 
-Rather than treating the bot as a collection of isolated commands, I designed it around modular handlers and data-driven services so features could grow over time without making the codebase harder to maintain.
+Kills need context from neighbouring lines. A PvP kill is a `hit by Player` line followed by `killed by Player`. Vehicle, explosive and landmine deaths each look different, and some kills show up without the hit line at all. Duplicate lines and unknown entities are skipped.
 
-## Focus Areas
+## What It Built From the Logs
 
-- Parsing and structuring raw DayZ/Nitrado server logs
-- Storing player, event, and server data in MongoDB
-- Building Discord-based admin tools for real server communities
-- Designing modular services and handlers for long-term maintainability
-- Turning messy log data into useful analytics and automation features
+- **Killfeed** with killer, victim, weapon, distance and the nearest named location, found by comparing the victim's position against map locations for Chernarus, Livonia and Sakhal
+- **Player stats**: sessions and playtime, kills and deaths, and hits taken and landed per body part and per weapon
+- **Combat rating**: an Elo rating for each player (K = 32, starting at 800), with history
+- **Alarm zones and UAVs**: a player inside a zone's radius triggers a ping. Zones can also auto-ban players who enter, kill someone or place a fireplace inside them.
+- **Combat-log detection**: flags players who disconnect within a set time after taking damage
+- Faction armbands, an in-game bank with bounties and purchasable UAVs and EMPs, timed events such as player tracking, and scheduled server restarts
 
-## Notes
+## Reliability and Scale
 
-This project reflects the kind of software I enjoy building most: practical backend-heavy systems that process real-world data, automate repetitive work, and give users better visibility into what is happening across their communities.
+- Nitrado API calls retry after a delay. Credentials that fail are marked and skipped instead of erroring every cycle.
+- Nitrado API tokens are stored encrypted (AES-256-CBC) in MongoDB
+- Discord sharding through discord.js's `ShardingManager`, with guild and user counts aggregated across shards
+- A migration script moved player stats to a new schema, and the log handlers and commands were updated to match
 
-It also became the foundation for a broader admin and analytics ecosystem, including work toward a web panel, API, and dedicated log-processing services.
+## Status
+
+Discontinued. Active development ran from Dec 2022 to early 2025. I wrote about 570 of the repo's 609 commits.

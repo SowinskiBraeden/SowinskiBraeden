@@ -1,31 +1,31 @@
 ---
-title: Lines Police CAD
+title: Lines Police CAD Discord Bot
 slug: lines-police-cad
-summary: A web service built with Node.js, Express.js, and MongoDB. I contributed features, bug fixes, and general technical support to a product serving a large user base.
+summary: The official Discord bot for Lines Police CAD. I created it in 2021 and still host and maintain it. It's in about 5,450 Discord servers.
 label: Project
-date: 2022-06-01
-status: Collaboration
-featured: false
-order: 7
-github: https://github.com/LinesMerrill/police-cad
+date: 2021-01-01
+status: Active
+featured: true
+order: 2
+github: https://github.com/Lines-Police-CAD/lpc-bot
 demo: https://www.linespolice-cad.com/
-tags: Node.js, Express, MongoDB, Web App
+tags: Node.js, discord.js, MongoDB, Socket.IO, Discord API
 ---
 
 ## Overview
 
-Lines Police CAD is a web-based service built with Node.js and MongoDB.
+I created the official Discord bot for [Lines Police CAD](https://www.linespolice-cad.com/) in 2021, and I still own, host and maintain it. As of Oct 19, 2026 it was in 5,450 Discord servers.
 
-I contributed new features, bug fixes, and general technical support while working within an already established product and codebase.
-While also being a core maintainer to the official Discord Bot extension for LPC, managing hosting, bug fixes, administration, and more.
+## How It's Built
 
-## Focus Areas
+The bot is written in Node.js with discord.js, MongoDB and Socket.IO. As it grew I added sharding, with stats aggregated across shards.
 
-- Contributing effectively inside a collaborative project
-- Working on production-facing features and fixes
-- Supporting a platform used by a large community
+## Maintenance
 
-## Notes
+In 2024 the bot moved to the [Lines-Police-CAD GitHub organization](https://github.com/Lines-Police-CAD/lpc-bot). I review and merge feature pull requests from the CAD's owner there.
 
-This project strengthened my ability to work inside an existing system rather than only building from scratch. 
-It taught me skills working with end users to communicate changes, fixes and engage in the general community.
+I also do tech support and moderation in the community Discord.
+
+## The CAD Web App
+
+Separately, I contributed to the [main CAD web app](https://github.com/LinesMerrill/police-cad) in 2020-2022 (Node.js, Express, MongoDB), including Discord OAuth2 login.

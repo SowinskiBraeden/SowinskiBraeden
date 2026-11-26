@@ -121,7 +121,7 @@ section:hover {
   font-size: 0.86rem;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 14px;
 }
 
 .skills-list li {
@@ -133,6 +133,29 @@ section:hover {
 .skills-list li::before {
   content: "—\00a0";
   color: var(--secondary);
+}
+
+.skills-list li:has(.skills-group) {
+  padding-left: 0;
+  text-indent: 0;
+}
+
+.skills-list li:has(.skills-group)::before {
+  content: none;
+}
+
+.skills-group {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--secondary);
+}
+
+.skills-items {
+  display: block;
+  line-height: 1.55;
 }
 
 .text {

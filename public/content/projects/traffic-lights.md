@@ -1,27 +1,31 @@
 ---
 title: Traffic Light Simulation
 slug: traffic-lights
-summary: A traffic light intersection simulation with the core logic written in Rust and compiled to WebAssembly, driven by a JavaScript and HTML front end.
+summary: A learning project to understand how traffic signal controllers work and to practise the Rust and WebAssembly I learned in class. It models NEMA dual-ring 8-phase control.
 label: Project
 date: 2026-11-13
 status: Active
 featured: true
-order: 3
-github: https://git.sowinski.dev/SowinskiBraeden/traffic-lights
+order: 5
+github: https://github.com/SowinskiBraeden/traffic-lights
 demo: https://sowinskibraeden.github.io/traffic-lights/
 tags: Rust, WebAssembly, JavaScript, HTML, Simulation
 ---
 
 ## Overview
 
-This project simulates a traffic light controlled intersection, with the simulation core written in Rust and compiled to WebAssembly for the browser. A JavaScript and HTML front end renders the simulation and handles user interaction.
+This is a learning project. I wanted to understand how traffic signal controllers work, and to practise the Rust and WebAssembly I learned in class.
 
-## Focus Areas
+The controller logic is written in Rust and compiled to WebAssembly. A JavaScript and HTML front end draws the intersection and handles input.
 
-- Writing simulation logic in Rust and compiling it to WebAssembly
-- Bridging Rust/WASM state with a JavaScript rendering layer
-- Modeling traffic light timing and intersection behavior
+## What It Models
 
-## Notes
+It models NEMA dual-ring 8-phase control:
 
-This project was a practical way to explore Rust and WebAssembly together, pairing a compiled simulation core with a lightweight JavaScript front end.
+- Phase bitmasks
+- Min and max green
+- Gap-out timing
+- Vehicle calls and recalls
+- Yellow and all-red clearance
+
+Try it in the [live demo](https://sowinskibraeden.github.io/traffic-lights/).
