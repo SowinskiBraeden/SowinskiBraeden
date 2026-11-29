@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+  <title>RCalculator | Braeden Sowinski</title>
+  <meta charset='utf-8'>
+  <meta name='description' content="A retirement and financial planning web app built by a team of four for BCIT&#x27;s COMP 2800 projects course. I wrote most of the authentication, session handling and user routes. Our team got 95% in the course." />
+  <meta name='author' content="Braeden Sowinski" />
+  <meta name='keywords' content="Braeden Sowinski, RCalculator, Node.js, Express, MongoDB, EJS, Gemini API, Team Project" />
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <meta name='robots' content='index, follow'>
+  <meta name='theme-color' content='#0c0d10'>
+  <link rel='canonical' href='https://sowinski.dev/projects/rcalculator'>
+  <meta property='og:type' content='article'>
+  <meta property='og:title' content="RCalculator | Braeden Sowinski">
+  <meta property='og:description' content="A retirement and financial planning web app built by a team of four for BCIT&#x27;s COMP 2800 projects course. I wrote most of the authentication, session handling and user routes. Our team got 95% in the course.">
+  <meta property='og:url' content='https://sowinski.dev/projects/rcalculator'>
+  <meta property='og:site_name' content='Braeden Sowinski'>
+  <meta property='og:image' content='https://sowinski.dev/public/images/og-card.png'>
+  <meta property='og:image:alt' content="Braeden Sowinski, software developer, backend and infrastructure">
+  <meta name='twitter:card' content='summary_large_image'>
+  <meta name='twitter:title' content="RCalculator | Braeden Sowinski">
+  <meta name='twitter:description' content="A retirement and financial planning web app built by a team of four for BCIT&#x27;s COMP 2800 projects course. I wrote most of the authentication, session handling and user routes. Our team got 95% in the course.">
+  <meta name='twitter:image' content='https://sowinski.dev/public/images/og-card.png'>
+  <script type='application/ld+json'>
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://sowinski.dev/projects/rcalculator#article",
+  "url": "https://sowinski.dev/projects/rcalculator",
+  "headline": "RCalculator",
+  "description": "A retirement and financial planning web app built by a team of four for BCIT's COMP 2800 projects course. I wrote most of the authentication, session handling and user routes. Our team got 95% in the course.",
+  "image": "https://sowinski.dev/public/images/og-card.png",
+  "author": {
+    "@id": "https://sowinski.dev/#person",
+    "name": "Braeden Sowinski",
+    "url": "https://sowinski.dev/"
+  },
+  "publisher": {
+    "@id": "https://sowinski.dev/#person"
+  },
+  "mainEntityOfPage": "https://sowinski.dev/projects/rcalculator",
+  "isPartOf": {
+    "@id": "https://sowinski.dev/#website"
+  },
+  "datePublished": "2025-06-07",
+  "dateModified": "2025-06-07"
+}
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="../public/images/favicon.svg">
+  <link rel="stylesheet" href="../public/css/style.css">
+  <link rel="stylesheet" href="../public/css/projects.css">
+</head>
+
+<body data-page="projects">
+  <canvas id="ascii-bg" aria-hidden="true"></canvas>
+  <header class="header surface">
+    <nav class="nav">
+      <div class="logo">
+        <a href="../" title="sowinski.dev (Alt + H)">
+          <img class="logo__mark" src="../public/images/logo-pixel.svg" alt="S" width="10" height="12">sowinski.dev
+        </a>
+      </div>
+      <ul id="menu" class="nav__links">
+        <li id="home-link">
+          <a href="../" title="Home">
+            <span class="active">Home</span>
+          </a>
+        </li>
+        <li id="about-link">
+          <a href="../about.html" title="About">
+            <span class="active">About</span>
+          </a>
+        </li>
+        <li id="projects-link">
+          <a href="../projects.html" title="Projects">
+            <span class="active">Projects</span>
+          </a>
+        </li>
+      </ul>
+      <p class="menu cta">Menu</p>
+    </nav>
+
+    <div id="mobile__menu" class="overlay">
+      <button type="button" class="close" aria-label="Close menu">&times;</button>
+      <div class="overlay__content">
+        <a href="../" title="Home"><span class="active">Home</span></a>
+        <a href="../about.html" title="About"><span class="active">About</span></a>
+        <a href="../projects.html" title="Projects"><span class="active">Projects</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="entry-page page-shell">
+    <div class="entry-shell surface">
+      <div class="entry-header">
+          <a class="entry-back" href="../projects.html"><svg class="entry-back__arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M10.5 6H1.5M5.5 2 1.5 6l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to projects</a>
+          <div class="entry-meta"><span class="entry-pill entry-pill-primary">School project</span><time class="entry-pill entry-pill-secondary" datetime="2025-06-07">Jun 7, 2025</time></div>
+          <h1 class="entry-title">RCalculator</h1>
+          <p class="entry-summary">A retirement and financial planning web app built by a team of four for BCIT&#x27;s COMP 2800 projects course. I wrote most of the authentication, session handling and user routes. Our team got 95% in the course.</p>
+          <div class="entry-tag-list"><span class="entry-tag">Node.js</span><span class="entry-tag">Express</span><span class="entry-tag">MongoDB</span><span class="entry-tag">EJS</span><span class="entry-tag">Gemini API</span><span class="entry-tag">Team Project</span></div>
+          <div class="entry-links"><a class="inline-button" href="https://github.com/JoaquinPar/2800-202510-BBY14" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+      </div>
+      <article class="entry-content">
+<h2>Overview</h2>
+<p>RCalculator is a retirement and financial planning app. Users fill out a questionnaire to build a financial profile, add their assets, and create plans toward goals like retirement or buying a home. The app then projects whether those plans are on track. Gemini generates suggestions based on the user&#39;s profile.</p>
+<p>It was built over about six weeks (April to June 2025) by a team of four for COMP 2800 at BCIT: Joaquin Paredes, Nicolas Agostini, Mitchell Schaeffer and me. Our team got 95% in the course.</p>
+<h2>What I Worked On</h2>
+<p>I had the most commits on the team (96 of 270), mostly on the backend:</p>
+<ul>
+<li><strong>Authentication.</strong> Sign-up, login and logout, with bcrypt password hashing, Joi input validation and a password strength check.</li>
+<li><strong>Sessions and access control.</strong> Sessions are stored in MongoDB with <code>connect-mongo</code>. One middleware guards every user route. It sends unknown routes to a 404, sends logged-out users to the login page, and loads the user record into the session.</li>
+<li><strong>User routes.</strong> Profile and account updates, account deletion, and the asset create, update and delete endpoints, plus the asset pages that use them.</li>
+</ul>
+<h2>Stack</h2>
+<p>Server-rendered EJS pages with Tailwind CSS and plain JavaScript, served by Node.js and Express 5. Data lives in MongoDB. Gemini (<code>gemini-2.0-flash</code>) generates suggestions, and the browser&#39;s geolocation picks the currency for exchange rates.</p>
+      </article>
+    </div>
+  </main>
+
+  <script src="../public/scripts/mobile.js"></script>
+  <script src="../public/scripts/ascii-bg.js"></script>
+</body>
+
+</html>

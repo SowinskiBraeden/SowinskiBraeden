@@ -8,7 +8,7 @@
   <meta name='author' content="Braeden Sowinski" />
   <meta name='keywords' content="Braeden Sowinski, sowinski.dev, portfolio entry, project, update" />
   <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-  <meta name='robots' content='index, follow'>
+  <meta name='robots' content='noindex, follow'>
   <meta name='theme-color' content='#0c0d10'>
   <link rel='canonical' href='https://sowinski.dev/entry.html'>
   <meta property='og:type' content='article'>
@@ -23,25 +23,15 @@
   <meta name='twitter:description' content='Project entry or update from Braeden Sowinski.'>
   <meta name='twitter:image' content='https://avatars.githubusercontent.com/u/48144618?v=4'>
   <script>
+    // Old share links (entry.html?type=...&slug=...) go to the entry's own
+    // page, which has the right link-preview tags.
     (function() {
       var params = new URLSearchParams(window.location.search);
       var type = params.get("type");
       var slug = params.get("slug");
 
-      if (!type || !slug) {
-        return;
-      }
-
-      var url = "https://sowinski.dev/entry.html?type=" + encodeURIComponent(type) + "&slug=" + encodeURIComponent(slug);
-      var canonical = document.querySelector("link[rel='canonical']");
-      var ogUrl = document.querySelector("meta[property='og:url']");
-
-      if (canonical) {
-        canonical.setAttribute("href", url);
-      }
-
-      if (ogUrl) {
-        ogUrl.setAttribute("content", url);
+      if ((type === "projects" || type === "updates") && /^[\w-]+$/.test(slug || "")) {
+        window.location.replace(type + "/" + slug + ".html");
       }
     })();
   </script>
@@ -57,7 +47,7 @@
     <nav class="nav">
       <div class="logo">
         <a href="./" title="sowinski.dev (Alt + H)">
-          <img class="logo__mark" src="./public/images/logo-pixel.svg" alt="S" width="9" height="12">sowinski.dev
+          <img class="logo__mark" src="./public/images/logo-pixel.svg" alt="S" width="10" height="12">sowinski.dev
         </a>
       </div>
       <ul id="menu" class="nav__links">
@@ -91,18 +81,18 @@
   </header>
 
   <main class="entry-page page-shell">
-    <div id="entry-shell" class="entry-shell surface">
-      <p class="loading-state">Loading entry...</p>
+    <div class="entry-shell surface">
+      <div class="entry-empty">
+        <p class="eyebrow">Moved</p>
+        <h1 class="entry-title">Project pages have moved.</h1>
+        <p class="entry-summary">Every project and update now has its own page.</p>
+        <p><a class="entry-back" href="./projects.html"><svg class="entry-back__arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M10.5 6H1.5M5.5 2 1.5 6l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to projects</a></p>
+      </div>
     </div>
   </main>
 
   <script src="./public/scripts/mobile.js"></script>
   <script src="./public/scripts/ascii-bg.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script src="./public/scripts/content.js"></script>
-  <script>
-    window.PORTFOLIO_CONTENT.initEntryPage();
-  </script>
 </body>
 
 </html>

@@ -19,72 +19,77 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://sowinski.dev/entry.html?type=projects&amp;slug=reforger-mods-api</loc>
+    <loc>https://sowinski.dev/projects/reforger-mods-api</loc>
     <lastmod>2026-07-06</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://sowinski.dev/entry.html?type=projects&amp;slug=git-fleet</loc>
-    <lastmod>2026-10-17</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://sowinski.dev/entry.html?type=projects&amp;slug=schedule-generator-app</loc>
-    <lastmod>2023-08-01</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://sowinski.dev/entry.html?type=projects&amp;slug=myboker-org</loc>
-    <lastmod>2026-03-22</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://sowinski.dev/entry.html?type=projects&amp;slug=dayz-reforger-bot</loc>
-    <lastmod>2024-11-08</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://sowinski.dev/entry.html?type=projects&amp;slug=traffic-lights</loc>
-    <lastmod>2026-11-13</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://sowinski.dev/entry.html?type=projects&amp;slug=chess</loc>
-    <lastmod>2026-11-22</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://sowinski.dev/entry.html?type=projects&amp;slug=vairo-performance-website</loc>
-    <lastmod>2026-03-01</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://sowinski.dev/entry.html?type=projects&amp;slug=lines-police-cad</loc>
+    <loc>https://sowinski.dev/projects/lines-police-cad</loc>
     <lastmod>2022-06-01</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://sowinski.dev/entry.html?type=projects&amp;slug=school-management-api</loc>
+    <loc>https://sowinski.dev/projects/schedule-generator-app</loc>
+    <lastmod>2023-08-01</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://sowinski.dev/projects/dayz-reforger-bot</loc>
+    <lastmod>2024-11-08</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://sowinski.dev/projects/traffic-lights</loc>
+    <lastmod>2026-11-13</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://sowinski.dev/projects/chess</loc>
+    <lastmod>2026-11-22</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://sowinski.dev/projects/rcalculator</loc>
+    <lastmod>2025-06-07</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://sowinski.dev/projects/git-fleet</loc>
+    <lastmod>2026-10-17</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://sowinski.dev/projects/myboker-org</loc>
+    <lastmod>2026-03-22</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://sowinski.dev/projects/vairo-performance-website</loc>
+    <lastmod>2026-03-01</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://sowinski.dev/projects/school-management-api</loc>
     <lastmod>2023-09-01</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://sowinski.dev/entry.html?type=updates&amp;slug=reforgermods-first-paying-customer</loc>
+    <loc>https://sowinski.dev/updates/reforgermods-first-paying-customer</loc>
     <lastmod>2026-11-26</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://sowinski.dev/entry.html?type=updates&amp;slug=appointed-president-c4a</loc>
+    <loc>https://sowinski.dev/updates/appointed-president-c4a</loc>
     <lastmod>2026-05-04</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://sowinski.dev/entry.html?type=updates&amp;slug=red-team-hackathon-2026</loc>
+    <loc>https://sowinski.dev/updates/red-team-hackathon-2026</loc>
     <lastmod>2026-03-12</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://sowinski.dev/entry.html?type=updates&amp;slug=joined-bcit-computing-club</loc>
+    <loc>https://sowinski.dev/updates/joined-bcit-computing-club</loc>
     <lastmod>2025-12-24</lastmod>
     <priority>0.5</priority>
   </url>

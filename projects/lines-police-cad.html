@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+  <title>Lines Police CAD Discord Bot | Braeden Sowinski</title>
+  <meta charset='utf-8'>
+  <meta name='description' content="The official Discord bot for Lines Police CAD. I created it in 2021 and still host and maintain it. It&#x27;s in about 5,450 Discord servers." />
+  <meta name='author' content="Braeden Sowinski" />
+  <meta name='keywords' content="Braeden Sowinski, Lines Police CAD Discord Bot, Node.js, discord.js, MongoDB, Socket.IO, Discord API" />
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <meta name='robots' content='index, follow'>
+  <meta name='theme-color' content='#0c0d10'>
+  <link rel='canonical' href='https://sowinski.dev/projects/lines-police-cad'>
+  <meta property='og:type' content='article'>
+  <meta property='og:title' content="Lines Police CAD Discord Bot | Braeden Sowinski">
+  <meta property='og:description' content="The official Discord bot for Lines Police CAD. I created it in 2021 and still host and maintain it. It&#x27;s in about 5,450 Discord servers.">
+  <meta property='og:url' content='https://sowinski.dev/projects/lines-police-cad'>
+  <meta property='og:site_name' content='Braeden Sowinski'>
+  <meta property='og:image' content='https://sowinski.dev/public/images/og-card.png'>
+  <meta property='og:image:alt' content="Braeden Sowinski, software developer, backend and infrastructure">
+  <meta name='twitter:card' content='summary_large_image'>
+  <meta name='twitter:title' content="Lines Police CAD Discord Bot | Braeden Sowinski">
+  <meta name='twitter:description' content="The official Discord bot for Lines Police CAD. I created it in 2021 and still host and maintain it. It&#x27;s in about 5,450 Discord servers.">
+  <meta name='twitter:image' content='https://sowinski.dev/public/images/og-card.png'>
+  <script type='application/ld+json'>
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://sowinski.dev/projects/lines-police-cad#article",
+  "url": "https://sowinski.dev/projects/lines-police-cad",
+  "headline": "Lines Police CAD Discord Bot",
+  "description": "The official Discord bot for Lines Police CAD. I created it in 2021 and still host and maintain it. It's in about 5,450 Discord servers.",
+  "image": "https://sowinski.dev/public/images/og-card.png",
+  "author": {
+    "@id": "https://sowinski.dev/#person",
+    "name": "Braeden Sowinski",
+    "url": "https://sowinski.dev/"
+  },
+  "publisher": {
+    "@id": "https://sowinski.dev/#person"
+  },
+  "mainEntityOfPage": "https://sowinski.dev/projects/lines-police-cad",
+  "isPartOf": {
+    "@id": "https://sowinski.dev/#website"
+  },
+  "datePublished": "2021-01-01",
+  "dateModified": "2021-01-01"
+}
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="../public/images/favicon.svg">
+  <link rel="stylesheet" href="../public/css/style.css">
+  <link rel="stylesheet" href="../public/css/projects.css">
+</head>
+
+<body data-page="projects">
+  <canvas id="ascii-bg" aria-hidden="true"></canvas>
+  <header class="header surface">
+    <nav class="nav">
+      <div class="logo">
+        <a href="../" title="sowinski.dev (Alt + H)">
+          <img class="logo__mark" src="../public/images/logo-pixel.svg" alt="S" width="10" height="12">sowinski.dev
+        </a>
+      </div>
+      <ul id="menu" class="nav__links">
+        <li id="home-link">
+          <a href="../" title="Home">
+            <span class="active">Home</span>
+          </a>
+        </li>
+        <li id="about-link">
+          <a href="../about.html" title="About">
+            <span class="active">About</span>
+          </a>
+        </li>
+        <li id="projects-link">
+          <a href="../projects.html" title="Projects">
+            <span class="active">Projects</span>
+          </a>
+        </li>
+      </ul>
+      <p class="menu cta">Menu</p>
+    </nav>
+
+    <div id="mobile__menu" class="overlay">
+      <button type="button" class="close" aria-label="Close menu">&times;</button>
+      <div class="overlay__content">
+        <a href="../" title="Home"><span class="active">Home</span></a>
+        <a href="../about.html" title="About"><span class="active">About</span></a>
+        <a href="../projects.html" title="Projects"><span class="active">Projects</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="entry-page page-shell">
+    <div class="entry-shell surface">
+      <div class="entry-header">
+          <a class="entry-back" href="../projects.html"><svg class="entry-back__arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M10.5 6H1.5M5.5 2 1.5 6l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to projects</a>
+          <div class="entry-meta"><span class="entry-pill entry-pill-primary">Project</span><time class="entry-pill entry-pill-secondary" datetime="2021-01-01">Jan 1, 2021</time></div>
+          <h1 class="entry-title">Lines Police CAD Discord Bot</h1>
+          <p class="entry-summary">The official Discord bot for Lines Police CAD. I created it in 2021 and still host and maintain it. It&#x27;s in about 5,450 Discord servers.</p>
+          <div class="entry-tag-list"><span class="entry-tag">Node.js</span><span class="entry-tag">discord.js</span><span class="entry-tag">MongoDB</span><span class="entry-tag">Socket.IO</span><span class="entry-tag">Discord API</span></div>
+          <div class="entry-links"><a class="inline-button inline-button-primary" href="https://www.linespolice-cad.com/" target="_blank" rel="noopener noreferrer">Live</a><a class="inline-button" href="https://github.com/Lines-Police-CAD/lpc-bot" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+      </div>
+      <article class="entry-content">
+<h2>Overview</h2>
+<p>I created the official Discord bot for <a href="https://www.linespolice-cad.com/">Lines Police CAD</a> in 2021, and I still own, host and maintain it. As of Oct 19, 2026 it was in 5,450 Discord servers.</p>
+<h2>How It&#39;s Built</h2>
+<p>The bot is written in Node.js with discord.js, MongoDB and Socket.IO. As it grew I added sharding: a <code>ShardingManager</code> spawns one discord.js client per shard, and the stats command gathers server and member counts across all shards.</p>
+<p>The bot doesn&#39;t keep its own copy of CAD data. It reads the same MongoDB as the CAD web app, calls the CAD&#39;s REST API, and sends live status changes over the CAD&#39;s Socket.IO server, so a unit&#39;s status updates on the CAD right away.</p>
+<figure class="arch-figure">
+<div class="arch-scroll">
+<svg class="arch" viewBox="0 0 820 690" role="img" aria-labelledby="lpc-arch-title lpc-arch-desc">
+<title id="lpc-arch-title">Lines Police CAD Discord bot architecture</title>
+<desc id="lpc-arch-desc">Discord connects to a Node.js process where a ShardingManager spawns one discord.js client per shard. Each shard handles slash commands and gateway events, and stats are gathered across shards. Shards read the MongoDB database shared with the CAD web app, call the CAD REST API with a bearer token for things like panic alerts, fines and clock-in, and push live status updates over the CAD's Socket.IO server. At build time, GitHub Actions checks that the generated command reference is up to date and deploys the docs site to GitHub Pages.</desc>
+<defs>
+<marker id="lpc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arch-head" d="M0 0 L10 5 L0 10 z"/></marker>
+<marker id="lpc-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arch-head arch-head--accent" d="M0 0 L10 5 L0 10 z"/></marker>
+</defs>
+<rect class="arch-node" x="40" y="16" width="740" height="56" rx="6"/>
+<text class="arch-title" x="410" y="40" text-anchor="middle">Discord</text>
+<text class="arch-sub" x="410" y="58" text-anchor="middle">~5,450 servers, gateway events and slash commands</text>
+<rect class="arch-group" x="20" y="104" width="780" height="236" rx="8"/>
+<text class="arch-group-label" x="36" y="126">BOT PROCESS (NODE.JS)</text>
+<line class="arch-edge arch-edge--accent" x1="540" y1="74" x2="540" y2="136" marker-start="url(#lpc-arrow-accent)" marker-end="url(#lpc-arrow-accent)"/>
+<text class="arch-sub" x="550" y="100">gateway and interactions</text>
+<rect class="arch-node" x="40" y="150" width="200" height="64" rx="6"/>
+<text class="arch-title" x="140" y="176" text-anchor="middle">ShardingManager</text>
+<text class="arch-sub" x="140" y="194" text-anchor="middle">index.js, spawns the shards</text>
+<line class="arch-edge" x1="240" y1="182" x2="298" y2="182" marker-end="url(#lpc-arrow)"/>
+<text class="arch-sub" x="269" y="174" text-anchor="middle">spawn</text>
+<rect class="arch-node" x="308" y="138" width="480" height="180" rx="6"/>
+<rect class="arch-node" x="304" y="142" width="480" height="180" rx="6"/>
+<rect class="arch-node arch-node--accent" x="300" y="146" width="480" height="180" rx="6"/>
+<text class="arch-title" x="318" y="170">Shards</text>
+<text class="arch-sub" x="398" y="170">one discord.js client each</text>
+<rect class="arch-layer" x="318" y="182" width="444" height="38" rx="4"/>
+<text class="arch-text" x="332" y="205"><tspan class="arch-key">events  </tspan> ready, guildCreate, interactionCreate</text>
+<rect class="arch-layer" x="318" y="228" width="444" height="38" rx="4"/>
+<text class="arch-text" x="332" y="251"><tspan class="arch-key">commands</tspan> 26 slash commands (civilians, fines, panic...)</text>
+<rect class="arch-layer" x="318" y="274" width="444" height="38" rx="4"/>
+<text class="arch-text" x="332" y="297"><tspan class="arch-key">stats   </tspan> server and member counts across shards</text>
+<polyline class="arch-edge" points="340,326 340,356 150,356 150,394" marker-start="url(#lpc-arrow)" marker-end="url(#lpc-arrow)"/>
+<line class="arch-edge" x1="410" y1="326" x2="410" y2="394" marker-end="url(#lpc-arrow)"/>
+<line class="arch-edge arch-edge--accent" x1="670" y1="326" x2="670" y2="394" marker-end="url(#lpc-arrow-accent)"/>
+<text class="arch-sub" x="418" y="378">fetch with a bearer token</text>
+<text class="arch-metric" x="678" y="378">live updates</text>
+<rect class="arch-node" x="40" y="396" width="220" height="70" rx="6"/>
+<text class="arch-title" x="150" y="420" text-anchor="middle">MongoDB</text>
+<text class="arch-sub" x="150" y="438" text-anchor="middle">users, civilians</text>
+<text class="arch-sub" x="150" y="454" text-anchor="middle">communities, prefixes</text>
+<rect class="arch-node" x="300" y="396" width="220" height="70" rx="6"/>
+<text class="arch-title" x="410" y="420" text-anchor="middle">CAD REST API</text>
+<text class="arch-sub" x="410" y="438" text-anchor="middle">panic, signal 100, clock-in</text>
+<text class="arch-sub" x="410" y="454" text-anchor="middle">fines, wallet, licenses</text>
+<rect class="arch-node" x="560" y="396" width="220" height="70" rx="6"/>
+<text class="arch-title" x="670" y="420" text-anchor="middle">CAD realtime</text>
+<text class="arch-sub" x="670" y="438" text-anchor="middle">Socket.IO</text>
+<text class="arch-sub" x="670" y="454" text-anchor="middle">status, joining a community</text>
+<line class="arch-edge arch-edge--data" x1="150" y1="466" x2="150" y2="510"/>
+<line class="arch-edge arch-edge--data" x1="410" y1="466" x2="410" y2="510"/>
+<line class="arch-edge arch-edge--data" x1="670" y1="466" x2="670" y2="510"/>
+<rect class="arch-node" x="40" y="510" width="740" height="56" rx="6"/>
+<text class="arch-title" x="410" y="534" text-anchor="middle">Lines Police CAD web app</text>
+<text class="arch-sub" x="410" y="552" text-anchor="middle">owns the database, API and realtime server (Node.js, Express, MongoDB)</text>
+<text class="arch-group-label" x="40" y="604">BUILD TIME</text>
+<rect class="arch-node" x="40" y="614" width="340" height="56" rx="6"/>
+<text class="arch-title" x="210" y="638" text-anchor="middle">GitHub Actions</text>
+<text class="arch-sub" x="210" y="656" text-anchor="middle">fail PR if commands.json is stale</text>
+<line class="arch-edge arch-edge--data" x1="380" y1="642" x2="438" y2="642" marker-end="url(#lpc-arrow)"/>
+<rect class="arch-node" x="440" y="614" width="340" height="56" rx="6"/>
+<text class="arch-title" x="610" y="638" text-anchor="middle">Docs site</text>
+<text class="arch-sub" x="610" y="656" text-anchor="middle">bot.linespolice-cad.com on GitHub Pages</text>
+</svg>
+</div>
+<figcaption>The bot talks to the CAD only through the CAD's own database, API and Socket.IO server. The command reference on the docs site is generated from the bot's source.</figcaption>
+</figure><h2>Maintenance</h2>
+<p>In 2024 the bot moved to the <a href="https://github.com/Lines-Police-CAD/lpc-bot">Lines-Police-CAD GitHub organization</a>. I review and merge feature pull requests from the CAD&#39;s owner there.</p>
+<p>I also do tech support and moderation in the community Discord.</p>
+<h2>The CAD Web App</h2>
+<p>Separately, I contributed to the <a href="https://github.com/LinesMerrill/police-cad">main CAD web app</a> in 2020-2022 (Node.js, Express, MongoDB), including Discord OAuth2 login.</p>
+      </article>
+    </div>
+  </main>
+
+  <script src="../public/scripts/mobile.js"></script>
+  <script src="../public/scripts/ascii-bg.js"></script>
+</body>
+
+</html>

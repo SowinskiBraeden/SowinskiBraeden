@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+  <title>Chess in Rust | Braeden Sowinski</title>
+  <meta charset='utf-8'>
+  <meta name='description' content="A chess game in Rust with the full move rules and a desktop UI. The engine part (search and evaluation) is still in progress." />
+  <meta name='author' content="Braeden Sowinski" />
+  <meta name='keywords' content="Braeden Sowinski, Chess in Rust, Rust, Bitboards, egui, Game Logic" />
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <meta name='robots' content='index, follow'>
+  <meta name='theme-color' content='#0c0d10'>
+  <link rel='canonical' href='https://sowinski.dev/projects/chess'>
+  <meta property='og:type' content='article'>
+  <meta property='og:title' content="Chess in Rust | Braeden Sowinski">
+  <meta property='og:description' content="A chess game in Rust with the full move rules and a desktop UI. The engine part (search and evaluation) is still in progress.">
+  <meta property='og:url' content='https://sowinski.dev/projects/chess'>
+  <meta property='og:site_name' content='Braeden Sowinski'>
+  <meta property='og:image' content='https://sowinski.dev/public/images/og-card.png'>
+  <meta property='og:image:alt' content="Braeden Sowinski, software developer, backend and infrastructure">
+  <meta name='twitter:card' content='summary_large_image'>
+  <meta name='twitter:title' content="Chess in Rust | Braeden Sowinski">
+  <meta name='twitter:description' content="A chess game in Rust with the full move rules and a desktop UI. The engine part (search and evaluation) is still in progress.">
+  <meta name='twitter:image' content='https://sowinski.dev/public/images/og-card.png'>
+  <script type='application/ld+json'>
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://sowinski.dev/projects/chess#article",
+  "url": "https://sowinski.dev/projects/chess",
+  "headline": "Chess in Rust",
+  "description": "A chess game in Rust with the full move rules and a desktop UI. The engine part (search and evaluation) is still in progress.",
+  "image": "https://sowinski.dev/public/images/og-card.png",
+  "author": {
+    "@id": "https://sowinski.dev/#person",
+    "name": "Braeden Sowinski",
+    "url": "https://sowinski.dev/"
+  },
+  "publisher": {
+    "@id": "https://sowinski.dev/#person"
+  },
+  "mainEntityOfPage": "https://sowinski.dev/projects/chess",
+  "isPartOf": {
+    "@id": "https://sowinski.dev/#website"
+  },
+  "datePublished": "2026-11-14",
+  "dateModified": "2026-11-14"
+}
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="../public/images/favicon.svg">
+  <link rel="stylesheet" href="../public/css/style.css">
+  <link rel="stylesheet" href="../public/css/projects.css">
+</head>
+
+<body data-page="projects">
+  <canvas id="ascii-bg" aria-hidden="true"></canvas>
+  <header class="header surface">
+    <nav class="nav">
+      <div class="logo">
+        <a href="../" title="sowinski.dev (Alt + H)">
+          <img class="logo__mark" src="../public/images/logo-pixel.svg" alt="S" width="10" height="12">sowinski.dev
+        </a>
+      </div>
+      <ul id="menu" class="nav__links">
+        <li id="home-link">
+          <a href="../" title="Home">
+            <span class="active">Home</span>
+          </a>
+        </li>
+        <li id="about-link">
+          <a href="../about.html" title="About">
+            <span class="active">About</span>
+          </a>
+        </li>
+        <li id="projects-link">
+          <a href="../projects.html" title="Projects">
+            <span class="active">Projects</span>
+          </a>
+        </li>
+      </ul>
+      <p class="menu cta">Menu</p>
+    </nav>
+
+    <div id="mobile__menu" class="overlay">
+      <button type="button" class="close" aria-label="Close menu">&times;</button>
+      <div class="overlay__content">
+        <a href="../" title="Home"><span class="active">Home</span></a>
+        <a href="../about.html" title="About"><span class="active">About</span></a>
+        <a href="../projects.html" title="Projects"><span class="active">Projects</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="entry-page page-shell">
+    <div class="entry-shell surface">
+      <div class="entry-header">
+          <a class="entry-back" href="../projects.html"><svg class="entry-back__arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M10.5 6H1.5M5.5 2 1.5 6l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to projects</a>
+          <div class="entry-meta"><span class="entry-pill entry-pill-primary">Project</span><time class="entry-pill entry-pill-secondary" datetime="2026-11-14">Nov 14, 2026</time></div>
+          <h1 class="entry-title">Chess in Rust</h1>
+          <p class="entry-summary">A chess game in Rust with the full move rules and a desktop UI. The engine part (search and evaluation) is still in progress.</p>
+          <div class="entry-tag-list"><span class="entry-tag">Rust</span><span class="entry-tag">Bitboards</span><span class="entry-tag">egui</span><span class="entry-tag">Game Logic</span></div>
+          <div class="entry-links"><a class="inline-button" href="https://github.com/SowinskiBraeden/chess" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+      </div>
+      <article class="entry-content">
+<h2>Overview</h2>
+<p>A chess program I&#39;m writing in Rust. The game logic and a desktop interface work. It isn&#39;t a full engine yet. There&#39;s no search or evaluation, so it can&#39;t pick its own moves.</p>
+<h2>Game Logic</h2>
+<ul>
+<li>The board is stored as bitboards, one <code>u64</code> per piece type and colour</li>
+<li>Attack generation for every piece</li>
+<li>Pseudo-legal moves are filtered so the king can&#39;t move into or stay in check</li>
+<li>Castling with castling-rights tracking, en passant and pawn promotion</li>
+<li>Checkmate and stalemate detection</li>
+<li>Move history, captured pieces and a material score</li>
+</ul>
+<h2>Interface</h2>
+<p>The desktop UI is built with eframe/egui. Click a piece to select it, then click a square to move. A side panel shows whose turn it is, the material score, captured pieces and the game result, with a button to start a new game.</p>
+<h2>Next</h2>
+<p>Search and evaluation, so it can play a move on its own. Promotion in the UI always picks a queen for now. Draw rules beyond stalemate (fifty-move rule, threefold repetition) aren&#39;t in yet either.</p>
+      </article>
+    </div>
+  </main>
+
+  <script src="../public/scripts/mobile.js"></script>
+  <script src="../public/scripts/ascii-bg.js"></script>
+</body>
+
+</html>

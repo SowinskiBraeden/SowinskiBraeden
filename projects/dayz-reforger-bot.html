@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+  <title>DayZ.R Discord Bot | Braeden Sowinski</title>
+  <meta charset='utf-8'>
+  <meta name='description' content="A free, open-source Discord bot for DayZ servers on Nitrado. It turned the server&#x27;s admin logs into killfeeds, player stats, alarm zones and faction tools. Developed from Dec 2022 to early 2025." />
+  <meta name='author' content="Braeden Sowinski" />
+  <meta name='keywords' content="Braeden Sowinski, DayZ.R Discord Bot, Node.js, discord.js, MongoDB, Log Parsing, Nitrado" />
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <meta name='robots' content='index, follow'>
+  <meta name='theme-color' content='#0c0d10'>
+  <link rel='canonical' href='https://sowinski.dev/projects/dayz-reforger-bot'>
+  <meta property='og:type' content='article'>
+  <meta property='og:title' content="DayZ.R Discord Bot | Braeden Sowinski">
+  <meta property='og:description' content="A free, open-source Discord bot for DayZ servers on Nitrado. It turned the server&#x27;s admin logs into killfeeds, player stats, alarm zones and faction tools. Developed from Dec 2022 to early 2025.">
+  <meta property='og:url' content='https://sowinski.dev/projects/dayz-reforger-bot'>
+  <meta property='og:site_name' content='Braeden Sowinski'>
+  <meta property='og:image' content='https://sowinski.dev/public/images/og-card.png'>
+  <meta property='og:image:alt' content="Braeden Sowinski, software developer, backend and infrastructure">
+  <meta name='twitter:card' content='summary_large_image'>
+  <meta name='twitter:title' content="DayZ.R Discord Bot | Braeden Sowinski">
+  <meta name='twitter:description' content="A free, open-source Discord bot for DayZ servers on Nitrado. It turned the server&#x27;s admin logs into killfeeds, player stats, alarm zones and faction tools. Developed from Dec 2022 to early 2025.">
+  <meta name='twitter:image' content='https://sowinski.dev/public/images/og-card.png'>
+  <script type='application/ld+json'>
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://sowinski.dev/projects/dayz-reforger-bot#article",
+  "url": "https://sowinski.dev/projects/dayz-reforger-bot",
+  "headline": "DayZ.R Discord Bot",
+  "description": "A free, open-source Discord bot for DayZ servers on Nitrado. It turned the server's admin logs into killfeeds, player stats, alarm zones and faction tools. Developed from Dec 2022 to early 2025.",
+  "image": "https://sowinski.dev/public/images/og-card.png",
+  "author": {
+    "@id": "https://sowinski.dev/#person",
+    "name": "Braeden Sowinski",
+    "url": "https://sowinski.dev/"
+  },
+  "publisher": {
+    "@id": "https://sowinski.dev/#person"
+  },
+  "mainEntityOfPage": "https://sowinski.dev/projects/dayz-reforger-bot",
+  "isPartOf": {
+    "@id": "https://sowinski.dev/#website"
+  },
+  "datePublished": "2022-12-01",
+  "dateModified": "2022-12-01"
+}
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="../public/images/favicon.svg">
+  <link rel="stylesheet" href="../public/css/style.css">
+  <link rel="stylesheet" href="../public/css/projects.css">
+</head>
+
+<body data-page="projects">
+  <canvas id="ascii-bg" aria-hidden="true"></canvas>
+  <header class="header surface">
+    <nav class="nav">
+      <div class="logo">
+        <a href="../" title="sowinski.dev (Alt + H)">
+          <img class="logo__mark" src="../public/images/logo-pixel.svg" alt="S" width="10" height="12">sowinski.dev
+        </a>
+      </div>
+      <ul id="menu" class="nav__links">
+        <li id="home-link">
+          <a href="../" title="Home">
+            <span class="active">Home</span>
+          </a>
+        </li>
+        <li id="about-link">
+          <a href="../about.html" title="About">
+            <span class="active">About</span>
+          </a>
+        </li>
+        <li id="projects-link">
+          <a href="../projects.html" title="Projects">
+            <span class="active">Projects</span>
+          </a>
+        </li>
+      </ul>
+      <p class="menu cta">Menu</p>
+    </nav>
+
+    <div id="mobile__menu" class="overlay">
+      <button type="button" class="close" aria-label="Close menu">&times;</button>
+      <div class="overlay__content">
+        <a href="../" title="Home"><span class="active">Home</span></a>
+        <a href="../about.html" title="About"><span class="active">About</span></a>
+        <a href="../projects.html" title="Projects"><span class="active">Projects</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="entry-page page-shell">
+    <div class="entry-shell surface">
+      <div class="entry-header">
+          <a class="entry-back" href="../projects.html"><svg class="entry-back__arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M10.5 6H1.5M5.5 2 1.5 6l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to projects</a>
+          <div class="entry-meta"><span class="entry-pill entry-pill-primary">Project</span><time class="entry-pill entry-pill-secondary" datetime="2022-12-01">Dec 1, 2022</time></div>
+          <h1 class="entry-title">DayZ.R Discord Bot</h1>
+          <p class="entry-summary">A free, open-source Discord bot for DayZ servers on Nitrado. It turned the server&#x27;s admin logs into killfeeds, player stats, alarm zones and faction tools. Developed from Dec 2022 to early 2025.</p>
+          <div class="entry-tag-list"><span class="entry-tag">Node.js</span><span class="entry-tag">discord.js</span><span class="entry-tag">MongoDB</span><span class="entry-tag">Log Parsing</span><span class="entry-tag">Nitrado</span></div>
+          <div class="entry-links"><a class="inline-button" href="https://github.com/SowinskiBraeden/dayz-reforger" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+      </div>
+      <article class="entry-content">
+<h2>Why It Existed</h2>
+<p>DayZ communities on Nitrado were paying for killfeed bots. DayZ.R was a free, open-source (MIT) alternative for killfeeds, alarms, player stats and faction tools. It started as a small bot for factions to pick armbands and grew from there.</p>
+<h2>Architecture</h2>
+<p>I wrote all of it by hand over a little over two years: about 8,700 lines of Node.js and 26 slash commands. Each Discord server links its own Nitrado game server, and the bot turns that server&#39;s admin log into everything else.</p>
+<figure class="arch-figure">
+<div class="arch-scroll">
+<svg class="arch" viewBox="0 0 820 660" role="img" aria-labelledby="dzr-arch-title dzr-arch-desc">
+<title id="dzr-arch-title">DayZ.R Discord bot architecture</title>
+<desc id="dzr-arch-desc">A DayZ server on Nitrado writes an admin log. Inside the Node.js bot, a ShardingManager runs the Discord shards, and timers start a log cycle for each Discord server every 5 minutes. The cycle decrypts that server's Nitrado token, reads its settings and downloads the newest admin log, skips to the last line it already processed, matches each new line with regular expressions, and pairs related lines to work out kills. The results feed four handlers: the killfeed, alarm zones and UAVs, player stats with an Elo combat rating, and the in-game economy and events. Killfeed and zone alerts are posted to Discord through webhooks, and everything is stored in MongoDB.</desc>
+<defs>
+<marker id="dzr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arch-head" d="M0 0 L10 5 L0 10 z"/></marker>
+<marker id="dzr-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arch-head arch-head--accent" d="M0 0 L10 5 L0 10 z"/></marker>
+</defs>
+<rect class="arch-node" x="40" y="16" width="340" height="56" rx="6"/>
+<text class="arch-title" x="210" y="40" text-anchor="middle">DayZ server on Nitrado</text>
+<text class="arch-sub" x="210" y="58" text-anchor="middle">writes the .ADM admin log</text>
+<line class="arch-edge arch-edge--data" x1="380" y1="44" x2="438" y2="44" marker-end="url(#dzr-arrow)"/>
+<rect class="arch-node" x="440" y="16" width="340" height="56" rx="6"/>
+<text class="arch-title" x="610" y="40" text-anchor="middle">Nitrado API</text>
+<text class="arch-sub" x="610" y="58" text-anchor="middle">files, server settings, restarts</text>
+<rect class="arch-group" x="20" y="104" width="780" height="414" rx="8"/>
+<text class="arch-group-label" x="36" y="126">BOT PROCESS (NODE.JS)</text>
+<line class="arch-edge arch-edge--accent" x1="610" y1="72" x2="610" y2="142" marker-end="url(#dzr-arrow-accent)"/>
+<text class="arch-metric" x="618" y="100">newest .ADM</text>
+<rect class="arch-node" x="40" y="144" width="220" height="56" rx="6"/>
+<text class="arch-title" x="150" y="168" text-anchor="middle">ShardingManager</text>
+<text class="arch-sub" x="150" y="186" text-anchor="middle">stats summed across shards</text>
+<rect class="arch-node" x="40" y="216" width="220" height="170" rx="6"/>
+<text class="arch-title" x="150" y="242" text-anchor="middle">Timers</text>
+<text class="arch-sub" x="150" y="270" text-anchor="middle">log cycle every 5 min</text>
+<text class="arch-sub" x="150" y="294" text-anchor="middle">player list every hour</text>
+<text class="arch-sub" x="150" y="318" text-anchor="middle">auto-restart check every 10 min</text>
+<text class="arch-sub" x="150" y="342" text-anchor="middle">UAV and event expiry</text>
+<text class="arch-sub" x="150" y="366" text-anchor="middle">per Discord server</text>
+<line class="arch-edge" x1="260" y1="300" x2="298" y2="300" marker-end="url(#dzr-arrow)"/>
+<rect class="arch-node arch-node--accent" x="300" y="144" width="480" height="242" rx="6"/>
+<text class="arch-title" x="318" y="168">Log cycle</text>
+<text class="arch-sub" x="400" y="168">one Nitrado server at a time</text>
+<rect class="arch-layer" x="318" y="180" width="444" height="44" rx="4"/>
+<text class="arch-text" x="332" y="207"><tspan class="arch-key">fetch  </tspan> decrypt the token, read settings, download log</text>
+<rect class="arch-layer" x="318" y="230" width="444" height="44" rx="4"/>
+<text class="arch-text" x="332" y="257"><tspan class="arch-key">resume </tspan> skip to last processed line, saved in Mongo</text>
+<rect class="arch-layer" x="318" y="280" width="444" height="44" rx="4"/>
+<text class="arch-text" x="332" y="307"><tspan class="arch-key">parse  </tspan> regex for connects, positions, hits, deaths</text>
+<rect class="arch-layer" x="318" y="330" width="444" height="44" rx="4"/>
+<text class="arch-text" x="332" y="357"><tspan class="arch-key">pair   </tspan> match hit lines to kills, vehicles, mines</text>
+<line class="arch-edge" x1="540" y1="386" x2="540" y2="410"/>
+<line class="arch-edge" x1="127" y1="410" x2="703" y2="410"/>
+<line class="arch-edge" x1="127" y1="410" x2="127" y2="430" marker-end="url(#dzr-arrow)"/>
+<line class="arch-edge" x1="322" y1="410" x2="322" y2="430" marker-end="url(#dzr-arrow)"/>
+<line class="arch-edge" x1="517" y1="410" x2="517" y2="430" marker-end="url(#dzr-arrow)"/>
+<line class="arch-edge" x1="703" y1="410" x2="703" y2="430" marker-end="url(#dzr-arrow)"/>
+<rect class="arch-node" x="40" y="432" width="175" height="70" rx="6"/>
+<text class="arch-title" x="127" y="456" text-anchor="middle">Killfeed</text>
+<text class="arch-sub" x="127" y="474" text-anchor="middle">weapon and distance</text>
+<text class="arch-sub" x="127" y="490" text-anchor="middle">nearest town</text>
+<rect class="arch-node" x="235" y="432" width="175" height="70" rx="6"/>
+<text class="arch-title" x="322" y="456" text-anchor="middle">Alarm zones</text>
+<text class="arch-sub" x="322" y="474" text-anchor="middle">radius pings and UAVs</text>
+<text class="arch-sub" x="322" y="490" text-anchor="middle">no-kill zones</text>
+<rect class="arch-node" x="430" y="432" width="175" height="70" rx="6"/>
+<text class="arch-title" x="517" y="456" text-anchor="middle">Player stats</text>
+<text class="arch-sub" x="517" y="474" text-anchor="middle">sessions, body-part hits</text>
+<text class="arch-sub" x="517" y="490" text-anchor="middle">Elo rating, combat logs</text>
+<rect class="arch-node" x="620" y="432" width="166" height="70" rx="6"/>
+<text class="arch-title" x="703" y="456" text-anchor="middle">Economy</text>
+<text class="arch-sub" x="703" y="474" text-anchor="middle">bank and bounties</text>
+<text class="arch-sub" x="703" y="490" text-anchor="middle">UAVs, EMPs, events</text>
+<line class="arch-edge arch-edge--accent" x1="127" y1="502" x2="127" y2="560" marker-end="url(#dzr-arrow-accent)"/>
+<line class="arch-edge arch-edge--accent" x1="322" y1="502" x2="322" y2="560" marker-end="url(#dzr-arrow-accent)"/>
+<line class="arch-edge" x1="517" y1="502" x2="517" y2="560" marker-end="url(#dzr-arrow)"/>
+<line class="arch-edge" x1="703" y1="502" x2="703" y2="560" marker-end="url(#dzr-arrow)"/>
+<text class="arch-metric" x="135" y="536">webhooks</text>
+<rect class="arch-node" x="40" y="562" width="370" height="76" rx="6"/>
+<text class="arch-title" x="225" y="588" text-anchor="middle">Discord</text>
+<text class="arch-sub" x="225" y="606" text-anchor="middle">killfeed and zone alerts via webhooks</text>
+<text class="arch-sub" x="225" y="622" text-anchor="middle">26 slash commands</text>
+<rect class="arch-node" x="430" y="562" width="356" height="76" rx="6"/>
+<text class="arch-title" x="608" y="588" text-anchor="middle">MongoDB</text>
+<text class="arch-sub" x="608" y="606" text-anchor="middle">guilds, players, users</text>
+<text class="arch-sub" x="608" y="622" text-anchor="middle">last log line, encrypted tokens, stats</text>
+</svg>
+</div>
+<figcaption>Each Discord server runs its own log cycle against its own Nitrado server. Saving the last processed line means a restart picks up where it left off instead of replaying the log.</figcaption>
+</figure><h2>Log Pipeline</h2>
+<p>Nitrado only exposes in-game activity through the server&#39;s admin log (<code>.ADM</code>) file. Every 5 minutes, for each Discord server, the bot:</p>
+<ol>
+<li>Lists the game server&#39;s config directory through the Nitrado API and downloads the newest <code>.ADM</code> file</li>
+<li>Finds the last line it processed and reads forward from there. That line is saved per server in MongoDB, so a restart doesn&#39;t replay the log.</li>
+<li>Matches each line against regular expressions for connects, disconnects, positions, hits and deaths</li>
+<li>Updates the player records in MongoDB as each event is read</li>
+</ol>
+<p>Kills need context from neighbouring lines. A PvP kill is a <code>hit by Player</code> line followed by <code>killed by Player</code>. Vehicle, explosive and landmine deaths each look different, and some kills show up without the hit line at all. Duplicate lines and unknown entities are skipped.</p>
+<h2>What It Built From the Logs</h2>
+<ul>
+<li><strong>Killfeed</strong> with killer, victim, weapon, distance and the nearest named location, found by comparing the victim&#39;s position against map locations for Chernarus, Livonia and Sakhal</li>
+<li><strong>Player stats</strong>: sessions and playtime, kills and deaths, and hits taken and landed per body part and per weapon</li>
+<li><strong>Combat rating</strong>: an Elo rating for each player (K = 32, starting at 800), with history</li>
+<li><strong>Alarm zones and UAVs</strong>: a player inside a zone&#39;s radius triggers a ping. Zones can also auto-ban players who enter, kill someone or place a fireplace inside them.</li>
+<li><strong>Combat-log detection</strong>: flags players who disconnect within a set time after taking damage</li>
+<li>Faction armbands, an in-game bank with bounties and purchasable UAVs and EMPs, timed events such as player tracking, and scheduled server restarts</li>
+</ul>
+<h2>Reliability and Scale</h2>
+<ul>
+<li>Nitrado API calls retry after a delay. Credentials that fail are marked and skipped instead of erroring every cycle.</li>
+<li>Nitrado API tokens are stored encrypted (AES-256-CBC) in MongoDB</li>
+<li>Discord sharding through discord.js&#39;s <code>ShardingManager</code>, with guild and user counts aggregated across shards</li>
+<li>A migration script moved player stats to a new schema, and the log handlers and commands were updated to match</li>
+</ul>
+<h2>Status</h2>
+<p>Discontinued. Active development ran from Dec 2022 to early 2025. I wrote about 570 of the repo&#39;s 609 commits.</p>
+      </article>
+    </div>
+  </main>
+
+  <script src="../public/scripts/mobile.js"></script>
+  <script src="../public/scripts/ascii-bg.js"></script>
+</body>
+
+</html>

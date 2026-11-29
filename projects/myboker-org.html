@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+  <title>myboker.org | Braeden Sowinski</title>
+  <meta charset='utf-8'>
+  <meta name='description' content="A free web app for running home poker leagues: sessions, buy-ins and payouts, settlements, seasons, leaderboards and player stats. Built with heavy AI help." />
+  <meta name='author' content="Braeden Sowinski" />
+  <meta name='keywords' content="Braeden Sowinski, myboker.org, Python, Flask, Jinja, PostgreSQL, Redis, Chart.js, Cloudflare" />
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <meta name='robots' content='index, follow'>
+  <meta name='theme-color' content='#0c0d10'>
+  <link rel='canonical' href='https://sowinski.dev/projects/myboker-org'>
+  <meta property='og:type' content='article'>
+  <meta property='og:title' content="myboker.org | Braeden Sowinski">
+  <meta property='og:description' content="A free web app for running home poker leagues: sessions, buy-ins and payouts, settlements, seasons, leaderboards and player stats. Built with heavy AI help.">
+  <meta property='og:url' content='https://sowinski.dev/projects/myboker-org'>
+  <meta property='og:site_name' content='Braeden Sowinski'>
+  <meta property='og:image' content='https://sowinski.dev/public/images/og-card.png'>
+  <meta property='og:image:alt' content="Braeden Sowinski, software developer, backend and infrastructure">
+  <meta name='twitter:card' content='summary_large_image'>
+  <meta name='twitter:title' content="myboker.org | Braeden Sowinski">
+  <meta name='twitter:description' content="A free web app for running home poker leagues: sessions, buy-ins and payouts, settlements, seasons, leaderboards and player stats. Built with heavy AI help.">
+  <meta name='twitter:image' content='https://sowinski.dev/public/images/og-card.png'>
+  <script type='application/ld+json'>
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://sowinski.dev/projects/myboker-org#article",
+  "url": "https://sowinski.dev/projects/myboker-org",
+  "headline": "myboker.org",
+  "description": "A free web app for running home poker leagues: sessions, buy-ins and payouts, settlements, seasons, leaderboards and player stats. Built with heavy AI help.",
+  "image": "https://sowinski.dev/public/images/og-card.png",
+  "author": {
+    "@id": "https://sowinski.dev/#person",
+    "name": "Braeden Sowinski",
+    "url": "https://sowinski.dev/"
+  },
+  "publisher": {
+    "@id": "https://sowinski.dev/#person"
+  },
+  "mainEntityOfPage": "https://sowinski.dev/projects/myboker-org",
+  "isPartOf": {
+    "@id": "https://sowinski.dev/#website"
+  },
+  "datePublished": "2026-06-28",
+  "dateModified": "2026-06-28"
+}
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="../public/images/favicon.svg">
+  <link rel="stylesheet" href="../public/css/style.css">
+  <link rel="stylesheet" href="../public/css/projects.css">
+</head>
+
+<body data-page="projects">
+  <canvas id="ascii-bg" aria-hidden="true"></canvas>
+  <header class="header surface">
+    <nav class="nav">
+      <div class="logo">
+        <a href="../" title="sowinski.dev (Alt + H)">
+          <img class="logo__mark" src="../public/images/logo-pixel.svg" alt="S" width="10" height="12">sowinski.dev
+        </a>
+      </div>
+      <ul id="menu" class="nav__links">
+        <li id="home-link">
+          <a href="../" title="Home">
+            <span class="active">Home</span>
+          </a>
+        </li>
+        <li id="about-link">
+          <a href="../about.html" title="About">
+            <span class="active">About</span>
+          </a>
+        </li>
+        <li id="projects-link">
+          <a href="../projects.html" title="Projects">
+            <span class="active">Projects</span>
+          </a>
+        </li>
+      </ul>
+      <p class="menu cta">Menu</p>
+    </nav>
+
+    <div id="mobile__menu" class="overlay">
+      <button type="button" class="close" aria-label="Close menu">&times;</button>
+      <div class="overlay__content">
+        <a href="../" title="Home"><span class="active">Home</span></a>
+        <a href="../about.html" title="About"><span class="active">About</span></a>
+        <a href="../projects.html" title="Projects"><span class="active">Projects</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="entry-page page-shell">
+    <div class="entry-shell surface">
+      <div class="entry-header">
+          <a class="entry-back" href="../projects.html"><svg class="entry-back__arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M10.5 6H1.5M5.5 2 1.5 6l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to projects</a>
+          <div class="entry-meta"><span class="entry-pill entry-pill-primary">Project</span><time class="entry-pill entry-pill-secondary" datetime="2026-06-28">Jun 28, 2026</time></div>
+          <h1 class="entry-title">myboker.org</h1>
+          <p class="entry-summary">A free web app for running home poker leagues: sessions, buy-ins and payouts, settlements, seasons, leaderboards and player stats. Built with heavy AI help.</p>
+          <div class="entry-tag-list"><span class="entry-tag">Python</span><span class="entry-tag">Flask</span><span class="entry-tag">Jinja</span><span class="entry-tag">PostgreSQL</span><span class="entry-tag">Redis</span><span class="entry-tag">Chart.js</span><span class="entry-tag">Cloudflare</span></div>
+          <div class="entry-links"><a class="inline-button inline-button-primary" href="https://myboker.org" target="_blank" rel="noopener noreferrer">Live</a><a class="inline-button" href="https://github.com/SowinskiBraeden/boker" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+      </div>
+      <article class="entry-content">
+<h2>Overview</h2>
+<p>This started as a small tool called Boker for tracking buy-ins and payouts during poker nights with my group. It&#39;s now <a href="https://myboker.org">myboker.org</a>. It&#39;s a quick tool I built with heavy AI help.</p>
+<p>Today it&#39;s a free app any home game can use. Anyone can sign up, create a league and invite people as owners, managers or viewers. Managers run each session: buy-ins, rebuys, cash-outs and payouts. The app then works out who owes the house and who the house owes.</p>
+<p>Each league gets seasons, tournaments, leaderboards and per-player stats like ROI, win rate and recent form, plus CSV import and export of the ledger. Leagues are private by default, and an owner can choose to make results public.</p>
+<h2>Architecture</h2>
+<p>It&#39;s a server-rendered Flask app behind Gunicorn, with PostgreSQL for data. The ledger is append-only: every buy-in, cash-out and payout is an event, and a mistake is fixed by voiding an event, never by editing one. Balances, settlements and leaderboards are all computed from those events, so a league&#39;s history stays auditable.</p>
+<figure class="arch-figure">
+<div class="arch-scroll">
+<svg class="arch" viewBox="0 0 820 500" role="img" aria-labelledby="mb-arch-title mb-arch-desc">
+<title id="mb-arch-title">myboker.org architecture</title>
+<desc id="mb-arch-desc">Browsers reach Gunicorn, which runs the Flask app. The Flask app has route blueprints for the public site, accounts, leagues, tournaments and internal admin, a services layer that computes settlements, leaderboards and stats from ledger events, and repositories over SQLAlchemy. The ledger is append-only with voids instead of edits. The app uses PostgreSQL with Alembic migrations, Redis for rate-limit counters, SendGrid for verification and reset emails, and Cloudflare Turnstile to check sign-ups.</desc>
+<defs>
+<marker id="mb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arch-head" d="M0 0 L10 5 L0 10 z"/></marker>
+</defs>
+<rect class="arch-node" x="40" y="16" width="200" height="56" rx="6"/>
+<text class="arch-title" x="140" y="40" text-anchor="middle">Browsers</text>
+<text class="arch-sub" x="140" y="58" text-anchor="middle">players, managers, crawlers</text>
+<rect class="arch-group" x="20" y="106" width="780" height="270" rx="8"/>
+<text class="arch-group-label" x="36" y="128">APP SERVER</text>
+<line class="arch-edge" x1="140" y1="72" x2="140" y2="142" marker-end="url(#mb-arrow)"/>
+<rect class="arch-node" x="40" y="144" width="200" height="64" rx="6"/>
+<text class="arch-title" x="140" y="170" text-anchor="middle">Gunicorn</text>
+<text class="arch-sub" x="140" y="188" text-anchor="middle">WSGI workers</text>
+<line class="arch-edge" x1="240" y1="176" x2="298" y2="176" marker-end="url(#mb-arrow)"/>
+<rect class="arch-node arch-node--accent" x="300" y="144" width="480" height="214" rx="6"/>
+<text class="arch-title" x="318" y="168">Flask app</text>
+<text class="arch-sub" x="400" y="168">Jinja, Chart.js, CSRF, rate limits</text>
+<rect class="arch-layer" x="318" y="180" width="444" height="38" rx="4"/>
+<text class="arch-text" x="332" y="203"><tspan class="arch-key">routes  </tspan> public, account, leagues, tournaments, admin</text>
+<rect class="arch-layer" x="318" y="226" width="444" height="38" rx="4"/>
+<text class="arch-text" x="332" y="249"><tspan class="arch-key">services</tspan> settlements, leaderboards, stats</text>
+<rect class="arch-layer" x="318" y="272" width="444" height="38" rx="4"/>
+<text class="arch-text" x="332" y="295"><tspan class="arch-key">repos   </tspan> league and ledger queries (SQLAlchemy)</text>
+<rect class="arch-layer" x="318" y="318" width="444" height="30" rx="4"/>
+<text class="arch-text" x="332" y="337"><tspan class="arch-key">ledger  </tspan> append-only, mistakes are voided not edited</text>
+<polyline class="arch-edge" points="300,330 140,330 140,412" marker-end="url(#mb-arrow)"/>
+<line class="arch-edge" x1="370" y1="358" x2="370" y2="412" marker-end="url(#mb-arrow)"/>
+<line class="arch-edge" x1="540" y1="358" x2="540" y2="412" marker-end="url(#mb-arrow)"/>
+<line class="arch-edge" x1="710" y1="358" x2="710" y2="412" marker-end="url(#mb-arrow)"/>
+<rect class="arch-node" x="40" y="414" width="200" height="64" rx="6"/>
+<text class="arch-title" x="140" y="440" text-anchor="middle">Cloudflare Turnstile</text>
+<text class="arch-sub" x="140" y="458" text-anchor="middle">sign-up bot check</text>
+<rect class="arch-node arch-node--accent" x="300" y="414" width="140" height="64" rx="6"/>
+<text class="arch-title" x="370" y="440" text-anchor="middle">PostgreSQL</text>
+<text class="arch-sub" x="370" y="458" text-anchor="middle">Alembic migrations</text>
+<rect class="arch-node" x="470" y="414" width="140" height="64" rx="6"/>
+<text class="arch-title" x="540" y="440" text-anchor="middle">Redis</text>
+<text class="arch-sub" x="540" y="458" text-anchor="middle">rate-limit counters</text>
+<rect class="arch-node" x="640" y="414" width="140" height="64" rx="6"/>
+<text class="arch-title" x="710" y="440" text-anchor="middle">SendGrid</text>
+<text class="arch-sub" x="710" y="458" text-anchor="middle">account emails</text>
+</svg>
+</div>
+</figure>
+<h2>Security</h2>
+<p>Sign-ups were getting hit by spam bot registrations, so I added <a href="https://www.cloudflare.com/products/turnstile/">Cloudflare Turnstile</a> to the registration form. The token is checked server-side before an account is created, which stopped the spam without adding a CAPTCHA puzzle for real players.</p>
+      </article>
+    </div>
+  </main>
+
+  <script src="../public/scripts/mobile.js"></script>
+  <script src="../public/scripts/ascii-bg.js"></script>
+</body>
+
+</html>

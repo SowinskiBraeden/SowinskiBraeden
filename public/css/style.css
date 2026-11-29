@@ -190,11 +190,11 @@ pre {
     font-weight: 400;
 }
 
-/* 9x12 bitmap S at 1:1 pixels, so it sits at the text's height like a glyph. */
+/* Pixel version of the hero's ASCII S, sized to sit at the text's height like a glyph. */
 .logo a .logo__mark {
     display: block;
     pointer-events: none;
-    width: 9px;
+    width: 10px;
     height: 12px;
     image-rendering: pixelated;
     transition:
@@ -456,6 +456,11 @@ body.menu-open .overlay * {
 .term__logo .s-f { color: var(--ascii-emblem); }
 .term__logo .s-s { color: #a59f92; }
 .term__logo .s-d { color: var(--ascii-dim); }
+
+/* Lines hidden by hero-effects.js until the command above them has typed. */
+.is-typing-hidden {
+    visibility: hidden;
+}
 
 .term__stream {
     grid-area: stream;

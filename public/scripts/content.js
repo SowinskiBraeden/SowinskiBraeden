@@ -1,5 +1,13 @@
 (function() {
-  const CONTENT_INDEX_PATH = "./public/content/index.json";
+  // The site root, worked out from where this script was loaded
+  // (<root>/public/scripts/content.js). Every path below is built from it, so
+  // the site works from any folder or sub-path, not only from "/".
+  const SITE_ROOT = new URL("../../", document.currentScript.src);
+  const sitePath = (path) => new URL(String(path).replace(/^\.?\//, ""), SITE_ROOT).href;
+
+  const CONTENT_INDEX_PATH = sitePath("public/content/index.json");
+  // Each entry has its own page: projects/<slug>.html or updates/<slug>.html.
+  const entryHref = (entry) => sitePath(`${encodeURIComponent(entry.type)}/${encodeURIComponent(entry.slug)}.html`);
 
   const escapeHtml = (value) => String(value)
     .replace(/&/g, "&amp;")
@@ -7,23 +15,6 @@
     .replace(/>/g, "&gt;")
     .replace(/\"/g, "&quot;")
     .replace(/'/g, "&#039;");
-
-  const formatDate = (value) => {
-    if (!value) {
-      return "";
-    }
-
-    const date = new Date(`${value}T00:00:00`);
-    if (Number.isNaN(date.getTime())) {
-      return value;
-    }
-
-    return new Intl.DateTimeFormat("en-CA", {
-      year: "numeric",
-      month: "short",
-      day: "numeric"
-    }).format(date);
-  };
 
   const getIndex = async () => {
     if (window.location.protocol === "file:") {
@@ -38,19 +29,6 @@
     return response.json();
   };
 
-  const stripFrontMatter = (markdown) => {
-    if (!markdown.startsWith("---")) {
-      return markdown;
-    }
-
-    const parts = markdown.split("---");
-    if (parts.length < 3) {
-      return markdown;
-    }
-
-    return parts.slice(2).join("---").trim();
-  };
-
   const renderTags = (tags, className) => {
     if (!tags || !tags.length) {
       return "";
@@ -59,84 +37,11 @@
     return `<div class="${className}">${tags.map((tag) => `<span class="${className === "tag-list" ? "tag" : "entry-tag"}">${escapeHtml(tag)}</span>`).join("")}</div>`;
   };
 
-  const setMetaContent = (selector, content) => {
-    const element = document.querySelector(selector);
-    if (!element || !content) {
-      return;
-    }
-
-    element.setAttribute("content", content);
-  };
-
-  const setCanonicalHref = (href) => {
-    const canonical = document.querySelector("link[rel='canonical']");
-    if (!canonical || !href) {
-      return;
-    }
-
-    canonical.setAttribute("href", href);
-  };
-
-  const setEntryJsonLd = (entry, url, image) => {
-    let script = document.getElementById("entry-jsonld");
-
-    if (!script) {
-      script = document.createElement("script");
-      script.id = "entry-jsonld";
-      script.type = "application/ld+json";
-      document.head.appendChild(script);
-    }
-
-    script.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "@id": `${url}#article`,
-      "url": url,
-      "headline": entry.title,
-      "description": entry.summary || "Project entry or update from Braeden Sowinski.",
-      "datePublished": entry.date || undefined,
-      "dateModified": entry.date || undefined,
-      "image": image,
-      "author": {
-        "@id": "https://sowinski.dev/#person",
-        "name": "Braeden Sowinski",
-        "url": "https://sowinski.dev/"
-      },
-      "publisher": {
-        "@id": "https://sowinski.dev/#person"
-      },
-      "mainEntityOfPage": url,
-      "isPartOf": {
-        "@id": "https://sowinski.dev/#website"
-      }
-    });
-  };
-
-  const updateEntryMeta = (entry) => {
-    const baseUrl = "https://sowinski.dev";
-    const title = `${entry.title} | Braeden Sowinski`;
-    const description = entry.summary || "Project entry or update from Braeden Sowinski.";
-    const url = `${baseUrl}/entry.html?type=${encodeURIComponent(entry.type)}&slug=${encodeURIComponent(entry.slug)}`;
-    const image = "https://avatars.githubusercontent.com/u/48144618?v=4";
-
-    document.title = title;
-    setCanonicalHref(url);
-    setMetaContent("meta[name='description']", description);
-    setMetaContent("meta[property='og:title']", title);
-    setMetaContent("meta[property='og:description']", description);
-    setMetaContent("meta[property='og:url']", url);
-    setMetaContent("meta[property='og:image']", image);
-    setMetaContent("meta[name='twitter:title']", title);
-    setMetaContent("meta[name='twitter:description']", description);
-    setMetaContent("meta[name='twitter:image']", image);
-    setEntryJsonLd(entry, url, image);
-  };
-
   const renderLinks = (entry, className) => {
     const links = [];
     const sourceLabel = entry.github && entry.github.includes("git.sowinski.dev") ? "Gitea" : "GitHub";
 
-    links.push(`<a class="${className} ${className}-primary" href="./entry.html?type=${encodeURIComponent(entry.type)}&slug=${encodeURIComponent(entry.slug)}">Details</a>`);
+    links.push(`<a class="${className} ${className}-primary" href="${entryHref(entry)}">Details</a>`);
 
     if (entry.demo) {
       links.push(`<a class="${className}" href="${escapeHtml(entry.demo)}" target="_blank" rel="noopener noreferrer">Live</a>`);
@@ -275,78 +180,7 @@
     }
   };
 
-  const initEntryPage = async () => {
-    const shell = document.getElementById("entry-shell");
-    if (!shell) {
-      return;
-    }
-
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const type = params.get("type");
-      const slug = params.get("slug");
-
-      if (!type || !slug) {
-        shell.innerHTML = `
-          <div class="entry-empty">
-            <p class="eyebrow">Not found</p>
-            <h1 class="entry-title">This entry could not be loaded.</h1>
-            <a class="entry-back" href="./projects.html">&larr; Back to projects</a>
-          </div>
-        `;
-        return;
-      }
-
-      const index = await getIndex();
-      const entries = [...(index.projects || []), ...(index.updates || [])];
-      const entry = entries.find((item) => item.type === type && item.slug === slug);
-
-      if (!entry) {
-        throw new Error("Entry not found.");
-      }
-
-      updateEntryMeta(entry);
-
-      const response = await fetch(entry.path);
-      if (!response.ok) {
-        throw new Error("Unable to load markdown entry.");
-      }
-
-      const rawMarkdown = await response.text();
-      const markdown = stripFrontMatter(rawMarkdown);
-
-      shell.innerHTML = `
-        <div class="entry-header">
-          <a class="entry-back" href="./projects.html">&larr; Back to projects</a>
-          <div class="entry-meta">
-            <span class="entry-pill entry-pill-primary">${escapeHtml(entry.label || entry.type)}</span>
-            ${entry.date ? `<span class="entry-pill entry-pill-secondary">${escapeHtml(formatDate(entry.date))}</span>` : ""}
-          </div>
-          <h1 class="entry-title">${escapeHtml(entry.title)}</h1>
-          <p class="entry-summary">${escapeHtml(entry.summary || "")}</p>
-          ${renderTags(entry.tags || [], "entry-tag-list")}
-          <div class="entry-links">
-            ${entry.demo ? `<a class="inline-button inline-button-primary" href="${escapeHtml(entry.demo)}" target="_blank" rel="noopener noreferrer">Live</a>` : ""}
-            ${entry.github ? `<a class="inline-button" href="${escapeHtml(entry.github)}" target="_blank" rel="noopener noreferrer">${entry.github.includes("git.sowinski.dev") ? "Gitea" : "GitHub"}</a>` : ""}
-          </div>
-        </div>
-        <article class="entry-content">
-          ${window.marked.parse(markdown)}
-        </article>
-      `;
-    } catch (error) {
-      shell.innerHTML = `
-        <div class="entry-empty">
-          <p class="eyebrow">Not found</p>
-          <h1 class="entry-title">${escapeHtml(error.message)}</h1>
-          <a class="entry-back" href="./projects.html">&larr; Back to projects</a>
-        </div>
-      `;
-    }
-  };
-
   window.PORTFOLIO_CONTENT = {
-    initListPage,
-    initEntryPage
+    initListPage
   };
 })();

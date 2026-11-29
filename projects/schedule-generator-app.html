@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+  <title>Schedule Generator | Braeden Sowinski</title>
+  <meta charset='utf-8'>
+  <meta name='description' content="My high-school capstone. A Python program that builds a master timetable and student schedules from raw course requests. It scheduled 92.2% of 1,193 students with no critical conflicts." />
+  <meta name='author' content="Braeden Sowinski" />
+  <meta name='keywords' content="Braeden Sowinski, Schedule Generator, Python, Scheduling, Algorithms, Data Processing" />
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <meta name='robots' content='index, follow'>
+  <meta name='theme-color' content='#0c0d10'>
+  <link rel='canonical' href='https://sowinski.dev/projects/schedule-generator-app'>
+  <meta property='og:type' content='article'>
+  <meta property='og:title' content="Schedule Generator | Braeden Sowinski">
+  <meta property='og:description' content="My high-school capstone. A Python program that builds a master timetable and student schedules from raw course requests. It scheduled 92.2% of 1,193 students with no critical conflicts.">
+  <meta property='og:url' content='https://sowinski.dev/projects/schedule-generator-app'>
+  <meta property='og:site_name' content='Braeden Sowinski'>
+  <meta property='og:image' content='https://sowinski.dev/public/images/og-card.png'>
+  <meta property='og:image:alt' content="Braeden Sowinski, software developer, backend and infrastructure">
+  <meta name='twitter:card' content='summary_large_image'>
+  <meta name='twitter:title' content="Schedule Generator | Braeden Sowinski">
+  <meta name='twitter:description' content="My high-school capstone. A Python program that builds a master timetable and student schedules from raw course requests. It scheduled 92.2% of 1,193 students with no critical conflicts.">
+  <meta name='twitter:image' content='https://sowinski.dev/public/images/og-card.png'>
+  <script type='application/ld+json'>
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://sowinski.dev/projects/schedule-generator-app#article",
+  "url": "https://sowinski.dev/projects/schedule-generator-app",
+  "headline": "Schedule Generator",
+  "description": "My high-school capstone. A Python program that builds a master timetable and student schedules from raw course requests. It scheduled 92.2% of 1,193 students with no critical conflicts.",
+  "image": "https://sowinski.dev/public/images/og-card.png",
+  "author": {
+    "@id": "https://sowinski.dev/#person",
+    "name": "Braeden Sowinski",
+    "url": "https://sowinski.dev/"
+  },
+  "publisher": {
+    "@id": "https://sowinski.dev/#person"
+  },
+  "mainEntityOfPage": "https://sowinski.dev/projects/schedule-generator-app",
+  "isPartOf": {
+    "@id": "https://sowinski.dev/#website"
+  },
+  "datePublished": "2023-08-01",
+  "dateModified": "2023-08-01"
+}
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="../public/images/favicon.svg">
+  <link rel="stylesheet" href="../public/css/style.css">
+  <link rel="stylesheet" href="../public/css/projects.css">
+</head>
+
+<body data-page="projects">
+  <canvas id="ascii-bg" aria-hidden="true"></canvas>
+  <header class="header surface">
+    <nav class="nav">
+      <div class="logo">
+        <a href="../" title="sowinski.dev (Alt + H)">
+          <img class="logo__mark" src="../public/images/logo-pixel.svg" alt="S" width="10" height="12">sowinski.dev
+        </a>
+      </div>
+      <ul id="menu" class="nav__links">
+        <li id="home-link">
+          <a href="../" title="Home">
+            <span class="active">Home</span>
+          </a>
+        </li>
+        <li id="about-link">
+          <a href="../about.html" title="About">
+            <span class="active">About</span>
+          </a>
+        </li>
+        <li id="projects-link">
+          <a href="../projects.html" title="Projects">
+            <span class="active">Projects</span>
+          </a>
+        </li>
+      </ul>
+      <p class="menu cta">Menu</p>
+    </nav>
+
+    <div id="mobile__menu" class="overlay">
+      <button type="button" class="close" aria-label="Close menu">&times;</button>
+      <div class="overlay__content">
+        <a href="../" title="Home"><span class="active">Home</span></a>
+        <a href="../about.html" title="About"><span class="active">About</span></a>
+        <a href="../projects.html" title="Projects"><span class="active">Projects</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="entry-page page-shell">
+    <div class="entry-shell surface">
+      <div class="entry-header">
+          <a class="entry-back" href="../projects.html"><svg class="entry-back__arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M10.5 6H1.5M5.5 2 1.5 6l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to projects</a>
+          <div class="entry-meta"><span class="entry-pill entry-pill-primary">Project</span><time class="entry-pill entry-pill-secondary" datetime="2023-08-01">Aug 1, 2023</time></div>
+          <h1 class="entry-title">Schedule Generator</h1>
+          <p class="entry-summary">My high-school capstone. A Python program that builds a master timetable and student schedules from raw course requests. It scheduled 92.2% of 1,193 students with no critical conflicts.</p>
+          <div class="entry-tag-list"><span class="entry-tag">Python</span><span class="entry-tag">Scheduling</span><span class="entry-tag">Algorithms</span><span class="entry-tag">Data Processing</span></div>
+          <div class="entry-links"><a class="inline-button" href="https://github.com/SowinskiBraeden/schedule-generator" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+      </div>
+      <article class="entry-content">
+<h2>Overview</h2>
+<p>This was my high-school capstone at Sullivan Heights Secondary, built in 2022-2023 in Python. It takes raw course requests and produces a master timetable plus a schedule for each student.</p>
+<p>It won the Capstone Project Recognition Award.</p>
+<h2>The Problem</h2>
+<p>The input is a spreadsheet of course requests: 13,056 rows for 1,193 students. Each row is a student number, a course code, and whether the request is a first choice or an alternate.</p>
+<p>The output has to fit these limits:</p>
+<ul>
+<li>10 blocks a year, 5 per semester</li>
+<li>40 classrooms, so at most 40 classes in any block</li>
+<li>At most 30 students in a class</li>
+<li>A course only runs if more than 18 students asked for it</li>
+</ul>
+<p>A student can&#39;t be in two classes in the same block, and every class has to land somewhere in the timetable.</p>
+<h2>Approach</h2>
+<p>My first two versions built the timetable first and then tried to fit students into it.</p>
+<p>Version 3 flips the order. It fills classes with students first, then places those classes into blocks, then repairs the individual schedules that ended up with clashes.</p>
+<figure class="arch-figure">
+<div class="arch-scroll">
+<svg class="arch" viewBox="0 0 820 680" role="img" aria-labelledby="sg-arch-title sg-arch-desc">
+<title id="sg-arch-title">How the schedule generator works</title>
+<desc id="sg-arch-desc">Course requests for 1,193 students and the school's limits go into the generator. It runs six steps in order: pick which courses run, size their sections, fill the sections with students, place the sections into blocks, build each student's schedule, and fix conflicts. It produces a master timetable, a schedule for each student, and a conflict report with suggested fixes.</desc>
+<defs>
+<marker id="sg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arch-head" d="M0 0 L10 5 L0 10 z"/></marker>
+</defs>
+<rect class="arch-node" x="40" y="16" width="480" height="96" rx="6"/>
+<text class="arch-title" x="280" y="44" text-anchor="middle">Course requests</text>
+<text class="arch-sub" x="280" y="66" text-anchor="middle">13,056 rows from 1,193 students</text>
+<text class="arch-sub" x="280" y="84" text-anchor="middle">first choices and alternates</text>
+<rect class="arch-node" x="540" y="16" width="240" height="96" rx="6"/>
+<text class="arch-title" x="660" y="38" text-anchor="middle">Limits</text>
+<text class="arch-sub" x="660" y="56" text-anchor="middle">10 blocks, 2 semesters</text>
+<text class="arch-sub" x="660" y="72" text-anchor="middle">40 rooms per block</text>
+<text class="arch-sub" x="660" y="88" text-anchor="middle">30 students per class</text>
+<text class="arch-sub" x="660" y="104" text-anchor="middle">more than 18 requests to run</text>
+<line class="arch-edge" x1="280" y1="112" x2="280" y2="148" marker-end="url(#sg-arrow)"/>
+<line class="arch-edge arch-edge--data" x1="660" y1="112" x2="660" y2="148" marker-end="url(#sg-arrow)"/>
+<rect class="arch-node arch-node--accent" x="40" y="150" width="740" height="356" rx="6"/>
+<text class="arch-title" x="58" y="174">generateScheduleV3</text>
+<text class="arch-sub" x="222" y="174">students first, timetable second</text>
+<rect class="arch-layer" x="58" y="186" width="704" height="44" rx="4"/>
+<text class="arch-key" x="74" y="213">1  Pick courses</text>
+<text class="arch-text" x="250" y="213">count first-choice requests, keep courses with more than 18</text>
+<rect class="arch-layer" x="58" y="238" width="704" height="44" rx="4"/>
+<text class="arch-key" x="74" y="265">2  Size sections</text>
+<text class="arch-text" x="250" y="265">aim for 24 students each, then rebalance the leftovers</text>
+<rect class="arch-layer" x="58" y="290" width="704" height="44" rx="4"/>
+<text class="arch-key" x="74" y="317">3  Fill sections</text>
+<text class="arch-text" x="250" y="317">students in random order, alternates when a course is full</text>
+<rect class="arch-layer" x="58" y="342" width="704" height="44" rx="4"/>
+<text class="arch-key" x="74" y="369">4  Place in blocks</text>
+<text class="arch-text" x="250" y="369">most-offered courses first, split across both semesters</text>
+<rect class="arch-layer" x="58" y="394" width="704" height="44" rx="4"/>
+<text class="arch-key" x="74" y="421">5  Build schedules</text>
+<text class="arch-text" x="250" y="421">read each student's classes off the blocks</text>
+<rect class="arch-layer" x="58" y="446" width="704" height="44" rx="4"/>
+<text class="arch-key" x="74" y="473">6  Fix conflicts</text>
+<text class="arch-text" x="250" y="473">rebuild clashing schedules, swap sections, try alternates</text>
+<line class="arch-edge" x1="153" y1="506" x2="153" y2="544" marker-end="url(#sg-arrow)"/>
+<line class="arch-edge" x1="410" y1="506" x2="410" y2="544" marker-end="url(#sg-arrow)"/>
+<line class="arch-edge" x1="667" y1="506" x2="667" y2="544" marker-end="url(#sg-arrow)"/>
+<rect class="arch-node" x="40" y="546" width="226" height="70" rx="6"/>
+<text class="arch-title" x="153" y="572" text-anchor="middle">Master timetable</text>
+<text class="arch-sub" x="153" y="592" text-anchor="middle">JSON and a spreadsheet</text>
+<rect class="arch-node" x="297" y="546" width="226" height="70" rx="6"/>
+<text class="arch-title" x="410" y="572" text-anchor="middle">Student schedules</text>
+<text class="arch-sub" x="410" y="592" text-anchor="middle">JSON and Word documents</text>
+<rect class="arch-node" x="554" y="546" width="226" height="70" rx="6"/>
+<text class="arch-title" x="667" y="572" text-anchor="middle">Conflict report</text>
+<text class="arch-sub" x="667" y="592" text-anchor="middle">with suggested fixes</text>
+<text class="arch-metric" x="410" y="656" text-anchor="middle">1,193 students in 0.56 seconds, 92.2% with no critical conflicts</text>
+</svg>
+</div>
+</figure><h2>How It Works</h2>
+<p><strong>1. Pick the courses that run.</strong> Count every first-choice request for each course. Spares and alternates don&#39;t count. A course with more than 18 requests runs.</p>
+<p><strong>2. Size the sections.</strong> Each section aims for 24 students, halfway between the 18-student minimum and the 30-student cap. A course with 100 requests gets 4 sections of 24, which leaves 4 students. Leftovers go one of four ways:</p>
+<ul>
+<li>If the existing sections have room, spread them across those sections.</li>
+<li>If there are at least 18 left over, they become their own section, and all the sections are evened out.</li>
+<li>If there are too few for a section but the other sections can spare enough students to reach 18, take one from each until there are, then even out.</li>
+<li>Otherwise, fit as many as possible into the existing sections. The rest fall back to their alternates in the next step.</li>
+</ul>
+<p><strong>3. Fill the sections.</strong> Students are picked in random order, so the people at the top of the spreadsheet don&#39;t get first pick every time. Each request goes into the first section of that course with room. If every section is full, or the course isn&#39;t running, the student&#39;s next alternate is tried instead. If there are no alternates left, the request is left for an administrator.</p>
+<p><strong>4. Place sections into blocks.</strong> Courses with the most sections are placed first, because they&#39;re the hardest to spread out. Their sections alternate between semesters, starting from the emptiest block. A course with a single section goes into whichever block has the fewest classes. No block goes over 40 classes.</p>
+<p><strong>5. Build each student&#39;s schedule.</strong> Walk through every block and add each class to the schedules of the students in it.</p>
+<p><strong>6. Fix conflicts.</strong> Any student with two classes in the same block gets their schedule cleared and rebuilt. Their least-offered course goes in first, since it has the fewest sections to choose from. If no section of a course is open in a free block, it tries a swap: move one of the student&#39;s other classes to a different section, which frees up the block that&#39;s needed. If that fails, it tries an alternate. If that fails too, the student is flagged as a critical conflict.</p>
+<p>A student missing one or two classes but with no clashes is flagged as acceptable.</p>
+<h2>Results</h2>
+<p>On real course-selection data for 1,193 students, the final version ran in 0.56 seconds:</p>
+<ul>
+<li>92.2% of students had no critical conflicts</li>
+<li>262 students (22%) were missing one or two classes</li>
+<li>93 students (7.8%) had a critical conflict</li>
+</ul>
+<p>For every critical conflict, the report lists open classes in the same block at the student&#39;s grade level. The grade level is estimated from the course codes they requested. An administrator can pick one of those instead of solving each case from scratch.</p>
+<p>The generator writes a master timetable (JSON, plus a spreadsheet split into semesters and blocks), each student&#39;s schedule (JSON, plus a Word document per student) and the conflict report.</p>
+<h2>Desktop App</h2>
+<p><a href="https://github.com/SowinskiBraeden/ScheduleGeneratorApp">ScheduleGeneratorApp</a> is the desktop front end for the algorithm.</p>
+      </article>
+    </div>
+  </main>
+
+  <script src="../public/scripts/mobile.js"></script>
+  <script src="../public/scripts/ascii-bg.js"></script>
+</body>
+
+</html>

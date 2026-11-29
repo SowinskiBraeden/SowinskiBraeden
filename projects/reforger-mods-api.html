@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+  <title>ReforgerMods.net | Braeden Sowinski</title>
+  <meta charset='utf-8'>
+  <meta name='description' content="An API and data platform for Arma Reforger. It tracks the game&#x27;s public servers and mods and handles about 13M requests a month, 1.8M of them from external API clients." />
+  <meta name='author' content="Braeden Sowinski" />
+  <meta name='keywords' content="Braeden Sowinski, ReforgerMods.net, Go, OCaml, SQLite, REST API, Caching, Rate Limiting, Cloudflare, Linux" />
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <meta name='robots' content='index, follow'>
+  <meta name='theme-color' content='#0c0d10'>
+  <link rel='canonical' href='https://sowinski.dev/projects/reforger-mods-api'>
+  <meta property='og:type' content='article'>
+  <meta property='og:title' content="ReforgerMods.net | Braeden Sowinski">
+  <meta property='og:description' content="An API and data platform for Arma Reforger. It tracks the game&#x27;s public servers and mods and handles about 13M requests a month, 1.8M of them from external API clients.">
+  <meta property='og:url' content='https://sowinski.dev/projects/reforger-mods-api'>
+  <meta property='og:site_name' content='Braeden Sowinski'>
+  <meta property='og:image' content='https://sowinski.dev/public/images/og-card.png'>
+  <meta property='og:image:alt' content="Braeden Sowinski, software developer, backend and infrastructure">
+  <meta name='twitter:card' content='summary_large_image'>
+  <meta name='twitter:title' content="ReforgerMods.net | Braeden Sowinski">
+  <meta name='twitter:description' content="An API and data platform for Arma Reforger. It tracks the game&#x27;s public servers and mods and handles about 13M requests a month, 1.8M of them from external API clients.">
+  <meta name='twitter:image' content='https://sowinski.dev/public/images/og-card.png'>
+  <script type='application/ld+json'>
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://sowinski.dev/projects/reforger-mods-api#article",
+  "url": "https://sowinski.dev/projects/reforger-mods-api",
+  "headline": "ReforgerMods.net",
+  "description": "An API and data platform for Arma Reforger. It tracks the game's public servers and mods and handles about 13M requests a month, 1.8M of them from external API clients.",
+  "image": "https://sowinski.dev/public/images/og-card.png",
+  "author": {
+    "@id": "https://sowinski.dev/#person",
+    "name": "Braeden Sowinski",
+    "url": "https://sowinski.dev/"
+  },
+  "publisher": {
+    "@id": "https://sowinski.dev/#person"
+  },
+  "mainEntityOfPage": "https://sowinski.dev/projects/reforger-mods-api",
+  "isPartOf": {
+    "@id": "https://sowinski.dev/#website"
+  },
+  "datePublished": "2026-07-06",
+  "dateModified": "2026-07-06"
+}
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="../public/images/favicon.svg">
+  <link rel="stylesheet" href="../public/css/style.css">
+  <link rel="stylesheet" href="../public/css/projects.css">
+</head>
+
+<body data-page="projects">
+  <canvas id="ascii-bg" aria-hidden="true"></canvas>
+  <header class="header surface">
+    <nav class="nav">
+      <div class="logo">
+        <a href="../" title="sowinski.dev (Alt + H)">
+          <img class="logo__mark" src="../public/images/logo-pixel.svg" alt="S" width="10" height="12">sowinski.dev
+        </a>
+      </div>
+      <ul id="menu" class="nav__links">
+        <li id="home-link">
+          <a href="../" title="Home">
+            <span class="active">Home</span>
+          </a>
+        </li>
+        <li id="about-link">
+          <a href="../about.html" title="About">
+            <span class="active">About</span>
+          </a>
+        </li>
+        <li id="projects-link">
+          <a href="../projects.html" title="Projects">
+            <span class="active">Projects</span>
+          </a>
+        </li>
+      </ul>
+      <p class="menu cta">Menu</p>
+    </nav>
+
+    <div id="mobile__menu" class="overlay">
+      <button type="button" class="close" aria-label="Close menu">&times;</button>
+      <div class="overlay__content">
+        <a href="../" title="Home"><span class="active">Home</span></a>
+        <a href="../about.html" title="About"><span class="active">About</span></a>
+        <a href="../projects.html" title="Projects"><span class="active">Projects</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="entry-page page-shell">
+    <div class="entry-shell surface">
+      <div class="entry-header">
+          <a class="entry-back" href="../projects.html"><svg class="entry-back__arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M10.5 6H1.5M5.5 2 1.5 6l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to projects</a>
+          <div class="entry-meta"><span class="entry-pill entry-pill-primary">Project</span><time class="entry-pill entry-pill-secondary" datetime="2026-07-06">Jul 6, 2026</time></div>
+          <h1 class="entry-title">ReforgerMods.net</h1>
+          <p class="entry-summary">An API and data platform for Arma Reforger. It tracks the game&#x27;s public servers and mods and handles about 13M requests a month, 1.8M of them from external API clients.</p>
+          <div class="entry-tag-list"><span class="entry-tag">Go</span><span class="entry-tag">OCaml</span><span class="entry-tag">SQLite</span><span class="entry-tag">REST API</span><span class="entry-tag">Caching</span><span class="entry-tag">Rate Limiting</span><span class="entry-tag">Cloudflare</span><span class="entry-tag">Linux</span></div>
+          <div class="entry-links"><a class="inline-button inline-button-primary" href="https://reforgermods.net" target="_blank" rel="noopener noreferrer">Live</a></div>
+      </div>
+      <article class="entry-content">
+<h2>Overview</h2>
+<p>The Arma Reforger Workshop has no real API. Anyone building a hosting panel, bot or dashboard around mod data had to scrape pages themselves. I built ReforgerMods.net in 2024 to fix that. It&#39;s a public API and data platform for the Reforger ecosystem, live at <a href="https://reforgermods.net">reforgermods.net</a>.</p>
+<p>It started as a small Workshop metadata scraper. It now tracks 4,300+ online servers and 32,000+ mods. It also keeps 83,000+ recently offline servers for a grace period before dropping them. All of it feeds usage and popularity analytics.</p>
+<h2>Architecture</h2>
+<figure class="arch-figure">
+<div class="arch-scroll">
+<svg class="arch" viewBox="0 0 820 680" role="img" aria-labelledby="rm-arch-title rm-arch-desc">
+<title id="rm-arch-title">ReforgerMods.net architecture</title>
+<desc id="rm-arch-desc">Visitors and external API clients reach the origin through Cloudflare. Internal tools call the API directly. The website calls the Go API server-side. The API checks the API key and per-key rate limit, with Stripe billing the paid tier, then serves from a cache with fresh and stale TTLs. A cold miss returns 202 and starts an async refresh job against upstream sources. Separately, on systemd timers, a Go indexer writes upstream data to SQLite, and an OCaml aggregator builds history, dependency and usage data and publishes it atomically for the API to read.</desc>
+<defs>
+<marker id="rm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arch-head" d="M0 0 L10 5 L0 10 z"/></marker>
+<marker id="rm-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arch-head arch-head--accent" d="M0 0 L10 5 L0 10 z"/></marker>
+</defs>
+<rect class="arch-node" x="40" y="16" width="200" height="52" rx="6"/>
+<text class="arch-title" x="140" y="38" text-anchor="middle">Site visitors</text>
+<text class="arch-sub" x="140" y="56" text-anchor="middle">214K unique in 30 days</text>
+<rect class="arch-node" x="300" y="16" width="220" height="52" rx="6"/>
+<text class="arch-title" x="410" y="38" text-anchor="middle">External API clients</text>
+<text class="arch-sub" x="410" y="56" text-anchor="middle">1.8M requests in 30 days</text>
+<rect class="arch-node" x="540" y="16" width="240" height="52" rx="6"/>
+<text class="arch-title" x="660" y="38" text-anchor="middle">Internal tools</text>
+<text class="arch-sub" x="660" y="56" text-anchor="middle">1.67M requests in 30 days</text>
+<rect class="arch-node" x="40" y="118" width="480" height="56" rx="6"/>
+<text class="arch-title" x="280" y="142" text-anchor="middle">Cloudflare edge</text>
+<text class="arch-sub" x="280" y="160" text-anchor="middle">proxy, cache, Workers and R2</text>
+<rect class="arch-node" x="620" y="118" width="160" height="56" rx="6"/>
+<text class="arch-title" x="700" y="142" text-anchor="middle">Stripe</text>
+<text class="arch-sub" x="700" y="160" text-anchor="middle">paid-tier billing</text>
+<line class="arch-edge" x1="140" y1="68" x2="140" y2="116" marker-end="url(#rm-arrow)"/>
+<line class="arch-edge" x1="410" y1="68" x2="410" y2="116" marker-end="url(#rm-arrow)"/>
+<rect class="arch-group" x="20" y="208" width="780" height="262" rx="8"/>
+<text class="arch-group-label" x="156" y="230">ORIGIN (VPS, CADDY)</text>
+<line class="arch-edge" x1="140" y1="174" x2="140" y2="248" marker-end="url(#rm-arrow)"/>
+<line class="arch-edge" x1="410" y1="174" x2="410" y2="248" marker-end="url(#rm-arrow)"/>
+<line class="arch-edge" x1="580" y1="68" x2="580" y2="248" marker-end="url(#rm-arrow)"/>
+<line class="arch-edge arch-edge--data" x1="700" y1="174" x2="700" y2="302" marker-end="url(#rm-arrow)"/>
+<text class="arch-sub" x="708" y="196">tiers</text>
+<rect class="arch-node" x="40" y="250" width="200" height="80" rx="6"/>
+<text class="arch-title" x="140" y="280" text-anchor="middle">Website</text>
+<text class="arch-sub" x="140" y="298" text-anchor="middle">reforgermods.net</text>
+<text class="arch-sub" x="140" y="314" text-anchor="middle">deployed separately</text>
+<line class="arch-edge arch-edge--accent" x1="240" y1="290" x2="298" y2="290" marker-end="url(#rm-arrow-accent)"/>
+<text class="arch-metric" x="269" y="282" text-anchor="middle">8.7M</text>
+<rect class="arch-node arch-node--accent" x="300" y="250" width="480" height="196" rx="6"/>
+<text class="arch-title" x="318" y="274">Go REST API</text>
+<text class="arch-sub" x="318" y="292">api.reforgermods.net, /v2 (and /v1 for older clients)</text>
+<rect class="arch-layer" x="318" y="304" width="444" height="38" rx="4"/>
+<text class="arch-text" x="332" y="327"><tspan class="arch-key">auth </tspan> API keys, per-key rate limits, Free/Dev/Pro</text>
+<rect class="arch-layer" x="318" y="350" width="444" height="38" rx="4"/>
+<text class="arch-text" x="332" y="373"><tspan class="arch-key">cache</tspan> fresh and stale TTLs, ETag and 304 responses</text>
+<rect class="arch-layer" x="318" y="396" width="444" height="38" rx="4"/>
+<text class="arch-text" x="332" y="419"><tspan class="arch-key">miss </tspan> cold miss returns 202 and queues a refresh</text>
+<rect class="arch-node" x="40" y="350" width="200" height="96" rx="6"/>
+<text class="arch-title" x="140" y="374" text-anchor="middle">Ops</text>
+<text class="arch-sub" x="140" y="394" text-anchor="middle">Uptime Kuma</text>
+<text class="arch-sub" x="140" y="410" text-anchor="middle">fail2ban</text>
+<text class="arch-sub" x="140" y="426" text-anchor="middle">traffic dashboard</text>
+<polyline class="arch-edge arch-edge--data" points="360,446 360,490 100,490 100,546" marker-end="url(#rm-arrow)"/>
+<text class="arch-sub" x="230" y="484" text-anchor="middle">refresh when stale or missing</text>
+<rect class="arch-group" x="210" y="510" width="590" height="120" rx="8"/>
+<text class="arch-group-label" x="226" y="532">DATA PIPELINE (SYSTEMD TIMERS)</text>
+<rect class="arch-node" x="20" y="548" width="160" height="60" rx="6"/>
+<text class="arch-title" x="100" y="573" text-anchor="middle">Upstream sources</text>
+<text class="arch-sub" x="100" y="591" text-anchor="middle">Workshop, servers</text>
+<rect class="arch-node" x="240" y="548" width="130" height="60" rx="6"/>
+<text class="arch-title" x="305" y="573" text-anchor="middle">Indexer</text>
+<text class="arch-sub" x="305" y="591" text-anchor="middle">Go</text>
+<rect class="arch-node" x="410" y="548" width="110" height="60" rx="6"/>
+<text class="arch-title" x="465" y="573" text-anchor="middle">SQLite</text>
+<text class="arch-sub" x="465" y="591" text-anchor="middle">store</text>
+<rect class="arch-node" x="560" y="548" width="220" height="60" rx="6"/>
+<text class="arch-title" x="670" y="573" text-anchor="middle">Aggregator</text>
+<text class="arch-sub" x="670" y="591" text-anchor="middle">OCaml: history, deps, usage</text>
+<line class="arch-edge arch-edge--data" x1="180" y1="578" x2="238" y2="578" marker-end="url(#rm-arrow)"/>
+<line class="arch-edge arch-edge--data" x1="370" y1="578" x2="408" y2="578" marker-end="url(#rm-arrow)"/>
+<line class="arch-edge arch-edge--data" x1="520" y1="578" x2="558" y2="578" marker-end="url(#rm-arrow)"/>
+<line class="arch-edge arch-edge--data arch-edge--accent" x1="670" y1="548" x2="670" y2="448" marker-end="url(#rm-arrow-accent)"/>
+<text class="arch-metric" x="678" y="492">atomic publish</text>
+<line class="arch-edge" x1="40" y1="660" x2="80" y2="660"/>
+<text class="arch-sub" x="90" y="664">request path</text>
+<line class="arch-edge arch-edge--data" x1="200" y1="660" x2="240" y2="660"/>
+<text class="arch-sub" x="250" y="664">data and refresh path</text>
+</svg>
+</div>
+<figcaption>Request numbers are from my internal dashboard for the 30 days to Nov 25, 2026. The website's 8.7M calls to the API are server-side, so they never pass through Cloudflare.</figcaption>
+</figure><h2>Traffic</h2>
+<p>In the 30 days to Nov 25, 2026 it handled about 13.0M requests at a 0.1% error rate:</p>
+<ul>
+<li>8.7M were the website&#39;s own server-side API calls</li>
+<li>1.8M came from external API clients, about 60K a day</li>
+<li>1.67M came from my internal tools</li>
+<li>554K came from site visitors</li>
+</ul>
+<p>Cloudflare saw 214K unique visitors and 7.49M edge requests over the same period.</p>
+<h2>What It Does</h2>
+<p>The core is a REST API written in Go (<code>/v2</code>, with <code>/v1</code> still running for existing integrations). It covers:</p>
+<ul>
+<li>Searching and listing Workshop mods, with filtering, sorting and pagination</li>
+<li>Mod detail lookups, including dependencies and version history</li>
+<li>Server discovery and per-server detail, refreshed roughly every minute</li>
+<li>Population history and other ecosystem data</li>
+</ul>
+<p>Full docs, including endpoint references and rate limits, are at <a href="https://reforgermods.net/api">reforgermods.net/api</a>.</p>
+<h2>Caching and Reliability</h2>
+<p>A scraper-backed API falls apart if the upstream source is slow, so caching went in early. Responses are served from cache against a fresh TTL and a stale TTL. Stale data is still served right away while a background job refreshes it, so callers don&#39;t wait on a live scrape. A cold miss starts an async refresh job and returns <code>202 Accepted</code> with a job reference instead of blocking the request.</p>
+<p>Clients get <code>ETag</code> support for cheap <code>304</code> responses.</p>
+<h2>Auth, Rate Limiting and Tiers</h2>
+<p>Requests authenticate with API keys, and rate limits are enforced per key. Free, Developer and Pro tiers each get their own request budget. The paid tier is billed through Stripe.</p>
+<h2>Production and Infrastructure</h2>
+<p>I run the whole stack myself. Linux VPS, systemd services, Caddy as a reverse proxy, Cloudflare in front and Docker where it makes sense. Parts of the platform run on Cloudflare Workers with R2. Uptime Kuma watches service health and fail2ban handles basic hardening.</p>
+<p>The site and the API are separate pieces. They get deployed and updated independently.</p>
+<p>I built an internal dashboard that splits traffic by source (website, external API, internal tools, visitors, bots, launcher) and tracks error rate, p95 latency and cache hit rate.</p>
+<h2>Data Pipeline</h2>
+<p>Behind the API sits a separate analytics pipeline. A Go indexer writes to SQLite. An OCaml worker handles the periodic aggregation: historical server and mod data, exposure and deployment numbers, and dependency relationships. It then publishes the results atomically for the API to read. The pipeline runs on systemd timers.</p>
+<p>The platform also has a few admin tools (config generation, dependency checking, hosting calculators) and an experimental desktop client built on the API.</p>
+<h2>Source</h2>
+<p>ReforgerMods.net is closed source on purpose. The way the data is collected is the product&#39;s edge.</p>
+<h2>Notes</h2>
+<p>This is the first project where other people&#39;s software depends on mine. Uptime and backwards compatibility matter, and a breaking change lands on people who didn&#39;t write the code.</p>
+      </article>
+    </div>
+  </main>
+
+  <script src="../public/scripts/mobile.js"></script>
+  <script src="../public/scripts/ascii-bg.js"></script>
+</body>
+
+</html>

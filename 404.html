@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+  <title>404 - Not found | Braeden Sowinski</title>
+  <meta charset='utf-8'>
+  <meta name='description' content="This page doesn't exist on sowinski.dev." />
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <meta name='robots' content='noindex, follow'>
+  <meta name='theme-color' content='#0c0d10'>
+
+  <!-- Cloudflare Pages serves this at whatever path was missing, so every
+       link here starts from the site root. -->
+  <link rel="icon" type="image/svg+xml" href="/public/images/favicon.svg">
+  <link rel="stylesheet" href="/public/css/style.css">
+  <style>
+    .not-found__code {
+      font-size: 14px;
+      line-height: 16px;
+      color: var(--secondary);
+      text-shadow: 0 0 14px rgba(235, 82, 52, 0.25);
+    }
+
+    .not-found__error {
+      margin: 0 0 22px;
+      color: var(--primary);
+      font-size: 13px;
+      word-break: break-all;
+    }
+
+    .not-found__ls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 22px;
+      margin: 0 0 22px;
+      padding: 0;
+      list-style: none;
+      font-size: 14px;
+    }
+
+    .not-found__ls a {
+      color: var(--bright);
+      border-bottom: 1px solid rgba(235, 82, 52, 0.35);
+    }
+
+    .not-found__ls a:hover {
+      color: var(--secondary);
+      border-bottom-color: var(--secondary);
+    }
+  </style>
+</head>
+
+<body data-page="404">
+  <canvas id="ascii-bg" aria-hidden="true"></canvas>
+  <header class="header surface">
+    <nav class="nav">
+      <div class="logo">
+        <a href="/" title="sowinski.dev">
+          <img class="logo__mark" src="/public/images/logo-pixel.svg" alt="S" width="10" height="12">sowinski.dev
+        </a>
+      </div>
+      <ul id="menu" class="nav__links">
+        <li id="home-link"><a href="/" title="Home"><span class="active">Home</span></a></li>
+        <li id="about-link"><a href="/about.html" title="About"><span class="active">About</span></a></li>
+        <li id="projects-link"><a href="/projects.html" title="Projects"><span class="active">Projects</span></a></li>
+      </ul>
+      <p class="menu cta">Menu</p>
+    </nav>
+
+    <div id="mobile__menu" class="overlay">
+      <button type="button" class="close" aria-label="Close menu">&times;</button>
+      <div class="overlay__content">
+        <a href="/" title="Home"><span class="active">Home</span></a>
+        <a href="/about.html" title="About"><span class="active">About</span></a>
+        <a href="/projects.html" title="Projects"><span class="active">Projects</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="term surface">
+      <div class="term__bar">
+        <span class="term__dot"></span>
+        <span class="term__dot"></span>
+        <span class="term__dot"></span>
+        <span class="term__title">braeden@sowinski.dev</span>
+      </div>
+      <div class="term__body">
+        <pre class="term__logo not-found__code" aria-hidden="true"> _  _    ___   _  _
+| || |  / _ \ | || |
+| || |_| | | || || |_
+|__   _| |_| ||__   _|
+   |_|  \___/    |_|</pre>
+
+        <div class="term__stream">
+          <p class="cmd"><span class="cmd__text" id="cd-command">cd /this-page</span></p>
+          <p class="not-found__error" id="cd-error">bash: cd: /this-page: No such file or directory</p>
+
+          <h1 class="name">404: page not found</h1>
+          <p class="des hero-description-secondary">That link is broken, or the page has moved.</p>
+
+          <p class="cmd" style="margin-top: 22px;"><span class="cmd__text">ls ~</span><span class="caret"></span></p>
+          <ul class="not-found__ls">
+            <li><a href="/">home/</a></li>
+            <li><a href="/projects.html">projects/</a></li>
+            <li><a href="/about.html">about/</a></li>
+            <li><a href="mailto:braeden@sowinski.dev">contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Show the path that was actually requested.
+    (function() {
+      var path = decodeURIComponent(window.location.pathname || "/");
+      if (path.length > 60) {
+        path = path.slice(0, 57) + "...";
+      }
+      document.getElementById("cd-command").textContent = "cd " + path;
+      document.getElementById("cd-error").textContent = "bash: cd: " + path + ": No such file or directory";
+    })();
+  </script>
+  <script src="/public/scripts/mobile.js"></script>
+  <script src="/public/scripts/ascii-bg.js"></script>
+  <script src="/public/scripts/hero-effects.js"></script>
+</body>
+
+</html>

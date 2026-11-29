@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+  <title>git-fleet | Braeden Sowinski</title>
+  <meta charset='utf-8'>
+  <meta name='description' content="A small OCaml Git extension that manages multiple push destinations on one remote. Planned features beyond remote management aren&#x27;t built yet." />
+  <meta name='author' content="Braeden Sowinski" />
+  <meta name='keywords' content="Braeden Sowinski, git-fleet, OCaml, CLI, Git, Dune, Developer Tools" />
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <meta name='robots' content='index, follow'>
+  <meta name='theme-color' content='#0c0d10'>
+  <link rel='canonical' href='https://sowinski.dev/projects/git-fleet'>
+  <meta property='og:type' content='article'>
+  <meta property='og:title' content="git-fleet | Braeden Sowinski">
+  <meta property='og:description' content="A small OCaml Git extension that manages multiple push destinations on one remote. Planned features beyond remote management aren&#x27;t built yet.">
+  <meta property='og:url' content='https://sowinski.dev/projects/git-fleet'>
+  <meta property='og:site_name' content='Braeden Sowinski'>
+  <meta property='og:image' content='https://sowinski.dev/public/images/og-card.png'>
+  <meta property='og:image:alt' content="Braeden Sowinski, software developer, backend and infrastructure">
+  <meta name='twitter:card' content='summary_large_image'>
+  <meta name='twitter:title' content="git-fleet | Braeden Sowinski">
+  <meta name='twitter:description' content="A small OCaml Git extension that manages multiple push destinations on one remote. Planned features beyond remote management aren&#x27;t built yet.">
+  <meta name='twitter:image' content='https://sowinski.dev/public/images/og-card.png'>
+  <script type='application/ld+json'>
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://sowinski.dev/projects/git-fleet#article",
+  "url": "https://sowinski.dev/projects/git-fleet",
+  "headline": "git-fleet",
+  "description": "A small OCaml Git extension that manages multiple push destinations on one remote. Planned features beyond remote management aren't built yet.",
+  "image": "https://sowinski.dev/public/images/og-card.png",
+  "author": {
+    "@id": "https://sowinski.dev/#person",
+    "name": "Braeden Sowinski",
+    "url": "https://sowinski.dev/"
+  },
+  "publisher": {
+    "@id": "https://sowinski.dev/#person"
+  },
+  "mainEntityOfPage": "https://sowinski.dev/projects/git-fleet",
+  "isPartOf": {
+    "@id": "https://sowinski.dev/#website"
+  },
+  "datePublished": "2026-10-17",
+  "dateModified": "2026-10-17"
+}
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="../public/images/favicon.svg">
+  <link rel="stylesheet" href="../public/css/style.css">
+  <link rel="stylesheet" href="../public/css/projects.css">
+</head>
+
+<body data-page="projects">
+  <canvas id="ascii-bg" aria-hidden="true"></canvas>
+  <header class="header surface">
+    <nav class="nav">
+      <div class="logo">
+        <a href="../" title="sowinski.dev (Alt + H)">
+          <img class="logo__mark" src="../public/images/logo-pixel.svg" alt="S" width="10" height="12">sowinski.dev
+        </a>
+      </div>
+      <ul id="menu" class="nav__links">
+        <li id="home-link">
+          <a href="../" title="Home">
+            <span class="active">Home</span>
+          </a>
+        </li>
+        <li id="about-link">
+          <a href="../about.html" title="About">
+            <span class="active">About</span>
+          </a>
+        </li>
+        <li id="projects-link">
+          <a href="../projects.html" title="Projects">
+            <span class="active">Projects</span>
+          </a>
+        </li>
+      </ul>
+      <p class="menu cta">Menu</p>
+    </nav>
+
+    <div id="mobile__menu" class="overlay">
+      <button type="button" class="close" aria-label="Close menu">&times;</button>
+      <div class="overlay__content">
+        <a href="../" title="Home"><span class="active">Home</span></a>
+        <a href="../about.html" title="About"><span class="active">About</span></a>
+        <a href="../projects.html" title="Projects"><span class="active">Projects</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="entry-page page-shell">
+    <div class="entry-shell surface">
+      <div class="entry-header">
+          <a class="entry-back" href="../projects.html"><svg class="entry-back__arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M10.5 6H1.5M5.5 2 1.5 6l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to projects</a>
+          <div class="entry-meta"><span class="entry-pill entry-pill-primary">Project</span><time class="entry-pill entry-pill-secondary" datetime="2026-10-17">Oct 17, 2026</time></div>
+          <h1 class="entry-title">git-fleet</h1>
+          <p class="entry-summary">A small OCaml Git extension that manages multiple push destinations on one remote. Planned features beyond remote management aren&#x27;t built yet.</p>
+          <div class="entry-tag-list"><span class="entry-tag">OCaml</span><span class="entry-tag">CLI</span><span class="entry-tag">Git</span><span class="entry-tag">Dune</span><span class="entry-tag">Developer Tools</span></div>
+          <div class="entry-links"><a class="inline-button" href="https://github.com/SowinskiBraeden/git-fleet" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+      </div>
+      <article class="entry-content">
+<h2>Overview</h2>
+<p><code>git-fleet</code> is a small Git extension written in OCaml. It manages multiple push destinations on one remote.</p>
+<p>Most of my repositories live on GitHub with a self-hosted mirror. Keeping both in sync meant hand-editing remote config in every new project. The tool started as a few shell scripts for setting up dual-push repositories and is being rebuilt in OCaml as one command. Git exposes any <code>git-*</code> executable on <code>PATH</code> as a subcommand, so it installs as <code>git fleet</code>.</p>
+<h2>How It Works</h2>
+<p><code>git-fleet</code> doesn&#39;t keep its own state. It configures ordinary Git remotes. A remote fetches from one URL and can push to several, which is how one repository stays mirrored on more than one host.</p>
+<p>The catch is that a remote with no <code>pushurl</code> pushes to the URL it fetches from. Once it has one <code>pushurl</code>, Git pushes <em>only</em> to the URLs listed there. So <code>git fleet add</code> writes out the existing destination before adding a new one. <code>git fleet remove</code> collapses the config back to plain Git behaviour once the only destination left is the fetch URL.</p>
+<pre><code class="language-sh">git fleet status
+git fleet add git@github.com:user/project.git
+git fleet remove git@github.com:user/project.git --dry-run
+</code></pre>
+<h2>Focus Areas</h2>
+<ul>
+<li>Remote config is modelled as a plan that can be previewed before it&#39;s applied, so <code>--dry-run</code> works on every command that changes something</li>
+<li>Git is run directly as a subprocess, not through a shell, which avoids quoting and injection problems</li>
+<li>The resulting config looks the same as what someone would write by hand</li>
+<li>Tests run against temporary repositories, so the suite never touches the config of the repository it runs in</li>
+</ul>
+<h2>Notes</h2>
+<p>This is my first real project in OCaml. The remote state is a small, closed set of shapes, and the type system makes it hard to forget a case. That matters when the tool&#39;s whole job is rewriting config that people&#39;s pushes depend on.</p>
+<p>Version 0.2.0 covers remote management: <code>status</code>, <code>add</code> and <code>remove</code>. Other planned features, like creating a repository on several hosts at once, aren&#39;t built yet.</p>
+      </article>
+    </div>
+  </main>
+
+  <script src="../public/scripts/mobile.js"></script>
+  <script src="../public/scripts/ascii-bg.js"></script>
+</body>
+
+</html>

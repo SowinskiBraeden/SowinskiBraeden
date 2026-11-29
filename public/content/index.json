@@ -21,8 +21,7 @@
         "Rate Limiting",
         "Cloudflare",
         "Linux"
-      ],
-      "path": "./public/content/projects/reforger-mods-api.md"
+      ]
     },
     {
       "title": "Lines Police CAD Discord Bot",
@@ -42,8 +41,7 @@
         "MongoDB",
         "Socket.IO",
         "Discord API"
-      ],
-      "path": "./public/content/projects/lines-police-cad.md"
+      ]
     },
     {
       "title": "Schedule Generator",
@@ -62,8 +60,7 @@
         "Scheduling",
         "Algorithms",
         "Data Processing"
-      ],
-      "path": "./public/content/projects/schedule-generator-app.md"
+      ]
     },
     {
       "title": "DayZ.R Discord Bot",
@@ -83,8 +80,7 @@
         "MongoDB",
         "Log Parsing",
         "Nitrado"
-      ],
-      "path": "./public/content/projects/dayz-reforger-bot.md"
+      ]
     },
     {
       "title": "Traffic Light Simulation",
@@ -104,8 +100,7 @@
         "JavaScript",
         "HTML",
         "Simulation"
-      ],
-      "path": "./public/content/projects/traffic-lights.md"
+      ]
     },
     {
       "title": "Chess in Rust",
@@ -124,8 +119,28 @@
         "Bitboards",
         "egui",
         "Game Logic"
-      ],
-      "path": "./public/content/projects/chess.md"
+      ]
+    },
+    {
+      "title": "RCalculator",
+      "slug": "rcalculator",
+      "type": "projects",
+      "summary": "A retirement and financial planning web app built by a team of four for BCIT's COMP 2800 projects course. I wrote most of the authentication, session handling and user routes. Our team got 95% in the course.",
+      "label": "School project",
+      "date": "2025-06-07",
+      "status": "Completed",
+      "github": "https://github.com/JoaquinPar/2800-202510-BBY14",
+      "demo": null,
+      "featured": false,
+      "order": 7,
+      "tags": [
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "EJS",
+        "Gemini API",
+        "Team Project"
+      ]
     },
     {
       "title": "git-fleet",
@@ -138,37 +153,36 @@
       "github": "https://github.com/SowinskiBraeden/git-fleet",
       "demo": null,
       "featured": false,
-      "order": 7,
+      "order": 8,
       "tags": [
         "OCaml",
         "CLI",
         "Git",
         "Dune",
         "Developer Tools"
-      ],
-      "path": "./public/content/projects/git-fleet.md"
+      ]
     },
     {
       "title": "myboker.org",
       "slug": "myboker-org",
       "type": "projects",
-      "summary": "A home poker league tracker for my poker group, with player stats, leaderboards, session history and settlement tracking. A quick tool I built with heavy AI help.",
+      "summary": "A free web app for running home poker leagues: sessions, buy-ins and payouts, settlements, seasons, leaderboards and player stats. Built with heavy AI help.",
       "label": "Project",
       "date": "2026-06-28",
       "status": "Active",
       "github": "https://github.com/SowinskiBraeden/boker",
       "demo": "https://myboker.org",
       "featured": false,
-      "order": 8,
+      "order": 9,
       "tags": [
         "Python",
         "Flask",
         "Jinja",
-        "Chart.js",
         "PostgreSQL",
+        "Redis",
+        "Chart.js",
         "Cloudflare"
-      ],
-      "path": "./public/content/projects/myboker-org.md"
+      ]
     },
     {
       "title": "Vairo Performance Website",
@@ -181,14 +195,13 @@
       "github": null,
       "demo": "https://vairo-performance.com",
       "featured": false,
-      "order": 9,
+      "order": 10,
       "tags": [
         "Squarespace",
         "Web Design",
         "DNS",
         "Client Work"
-      ],
-      "path": "./public/content/projects/vairo-performance-website.md"
+      ]
     },
     {
       "title": "School Management API",
@@ -201,12 +214,11 @@
       "github": "https://github.com/SowinskiBraeden/school-management-api",
       "demo": null,
       "featured": false,
-      "order": 10,
+      "order": 11,
       "tags": [
         "Go",
         "API"
-      ],
-      "path": "./public/content/projects/school-management-api.md"
+      ]
     }
   ],
   "updates": [
@@ -228,8 +240,7 @@
         "Stripe",
         "Cloudflare",
         "Go"
-      ],
-      "path": "./public/content/updates/reforgermods-first-paying-customer.md"
+      ]
     },
     {
       "title": "Appointed President of Coding 4 All (C4A)",
@@ -248,8 +259,7 @@
         "BCIT",
         "Community",
         "C4A"
-      ],
-      "path": "./public/content/updates/appointed-president-c4a.md"
+      ]
     },
     {
       "title": "3rd Place at the inaugural Red Team Hackathon",
@@ -269,8 +279,7 @@
         "Machine Learning",
         "Geolocation",
         "BCIT"
-      ],
-      "path": "./public/content/updates/red-team-hackathon-2026.md"
+      ]
     },
     {
       "title": "Joined the BCIT Computing Club and Coding 4 All as an Executive Member",
@@ -289,8 +298,7 @@
         "Coding 4 All",
         "Executive Member",
         "BCIT"
-      ],
-      "path": "./public/content/updates/joined-bcit-computing-club.md"
+      ]
     }
   ]
 }
