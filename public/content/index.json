@@ -165,7 +165,8 @@
         "Flask",
         "Jinja",
         "Chart.js",
-        "PostgreSQL"
+        "PostgreSQL",
+        "Cloudflare"
       ],
       "path": "./public/content/projects/myboker-org.md"
     },
