@@ -185,30 +185,13 @@ pre {
 
 .logo a::before {
     content: "~/";
-    margin-right: -7px;
+    margin-right: -9px;
     color: var(--secondary);
     font-weight: 400;
 }
 
-/* Pixel version of the hero's ASCII S, sized to sit at the text's height like a glyph. */
-.logo a .logo__mark {
-    display: block;
-    pointer-events: none;
-    width: 10px;
-    height: 12px;
-    image-rendering: pixelated;
-    transition:
-        transform 0.2s var(--ease),
-        filter 0.2s var(--ease);
-}
-
 .logo a:hover {
     color: var(--secondary);
-}
-
-.logo a:hover .logo__mark {
-    transform: translateY(-1px);
-    filter: drop-shadow(0 0 6px rgba(235, 82, 52, 0.45));
 }
 
 #menu {
@@ -383,9 +366,9 @@ body.menu-open .overlay * {
 /* ------------------------------------------------------- terminal window */
 
 .main {
-    width: min(880px, calc(100% - 32px));
+    width: min(820px, calc(100% - 32px));
     margin: 0 auto;
-    padding: 0 0 36px;
+    padding: 48px 0;
     display: flex;
     align-items: center;
     min-height: calc(100vh - 54px);
@@ -496,99 +479,6 @@ body.menu-open .overlay * {
     margin-top: 2px;
 }
 
-.hero-badges {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-top: 20px;
-}
-
-.badge {
-    border: 1px solid var(--border);
-    background: var(--bar);
-    color: var(--muted);
-    border-radius: var(--radius);
-    padding: 3px 10px;
-    font-size: 12px;
-}
-
-.button {
-    display: inline-flex;
-    align-items: center;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--bar);
-    color: var(--primary);
-    padding: 8px 18px;
-    font-size: 13px;
-    font-weight: 500;
-}
-
-.button:hover {
-    color: var(--bright);
-    border-color: var(--border-strong);
-    transform: translateY(-1px);
-}
-
-.button-primary {
-    border-color: rgba(235, 82, 52, 0.5);
-    color: var(--bright);
-    background: rgba(235, 82, 52, 0.14);
-    box-shadow: 0 6px 22px rgba(235, 82, 52, 0.14);
-}
-
-.button-primary:hover {
-    border-color: var(--secondary);
-    background: rgba(235, 82, 52, 0.22);
-    box-shadow: 0 10px 30px rgba(235, 82, 52, 0.26);
-}
-
-/* Page buttons and icon-only social buttons share one row, same height. */
-.hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: stretch;
-    gap: 10px;
-    margin-top: 24px;
-}
-
-.hero-actions__divider {
-    align-self: center;
-    width: 1px;
-    height: 22px;
-    margin: 0 4px;
-    background: var(--border-strong);
-}
-
-.hero-actions .social-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    aspect-ratio: 1;
-    min-width: 36px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--bar);
-    color: var(--muted);
-    transition:
-        color 0.2s var(--ease),
-        border-color 0.2s var(--ease),
-        background-color 0.2s var(--ease),
-        transform 0.2s var(--ease);
-}
-
-.hero-actions .social-link svg {
-    width: 16px;
-    height: 16px;
-}
-
-.hero-actions .social-link:hover {
-    color: var(--secondary);
-    border-color: rgba(235, 82, 52, 0.45);
-    background: rgba(235, 82, 52, 0.08);
-    transform: translateY(-1px);
-}
-
 .caret {
     display: inline-block;
     width: 0.55em;
@@ -664,6 +554,76 @@ body.menu-open .overlay * {
     color: var(--muted);
 }
 
+/* ------------------------------------------------------------ home page */
+
+/* The home page is one quiet terminal session: a command, its output, repeat. */
+.term > .term__stream {
+    padding: 26px 30px 30px;
+}
+
+.term__stream .cmd {
+    margin: 0 0 8px;
+}
+
+.term__stream .out {
+    margin: 0 0 30px;
+}
+
+.term__stream .out:last-child {
+    margin-bottom: 0;
+}
+
+.term__stream .des {
+    margin-top: 6px;
+}
+
+.des--muted {
+    max-width: 60ch;
+    color: var(--muted);
+}
+
+.des--muted abbr {
+    text-decoration: none;
+}
+
+.dirs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+    list-style: none;
+}
+
+.dirs a {
+    color: var(--secondary);
+    font-weight: 500;
+}
+
+.dirs a:hover {
+    color: var(--bright);
+}
+
+.term__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+}
+
+.term__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--primary);
+}
+
+.term__links a:hover {
+    color: var(--secondary);
+}
+
+.term__links svg {
+    width: 14px;
+    height: 14px;
+}
+
 /* ------------------------------------------------------------ responsive */
 
 @media only screen and (max-width: 860px) {
@@ -693,6 +653,10 @@ body.menu-open .overlay * {
         width: min(1120px, calc(100% - 20px));
     }
 
+    .term > .term__stream {
+        padding: 22px 18px 24px;
+    }
+
     .footer {
         display: block;
     }
@@ -705,6 +669,18 @@ body.menu-open .overlay * {
 @media (prefers-reduced-motion: reduce) {
     .caret {
         animation: none;
+    }
+
+    /* Without transforms the nav underlines can't scale away, so fade them instead. */
+    #menu a::after {
+        opacity: 0;
+    }
+
+    #menu a:hover::after,
+    body[data-page="home"] #home-link a::after,
+    body[data-page="about"] #about-link a::after,
+    body[data-page="projects"] #projects-link a::after {
+        opacity: 1;
     }
 
     *,
